@@ -1,6 +1,7 @@
 "use client"
 
-import { certifications, education, intro } from "@/lib/content"
+import Image from "next/image"
+import { certifications, education, intro, profile } from "@/lib/content"
 import { SectionHeading } from "@/components/ui/section-heading"
 import { Reveal, WordReveal } from "@/components/ui/reveal"
 
@@ -28,6 +29,21 @@ export function About() {
                             }
                         />
                     ))}
+
+                    <Reveal y={40}>
+                        <figure className="mt-6 overflow-hidden rounded-[18px] bg-[#f5f5f7]">
+                            <div className="relative aspect-[4/5] sm:aspect-[5/4]">
+                                <Image
+                                    src="/profile-standing.jpg"
+                                    alt={`${profile.name}, standing`}
+                                    fill
+                                    sizes="(min-width: 1024px) 55vw, 92vw"
+                                    className="object-cover"
+                                    style={{ objectPosition: "50% 12%" }}
+                                />
+                            </div>
+                        </figure>
+                    </Reveal>
                 </div>
 
                 <div className="flex flex-col gap-14 lg:col-span-5">

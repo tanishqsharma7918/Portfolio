@@ -37,15 +37,15 @@ export function BmwHero() {
                     transition={{ duration: 2.6, ease: GLIDE }}
                 >
                     <Image
-                        src="/profile-rooftop.webp"
+                        src="/profile-dark.jpg"
                         alt=""
                         fill
                         priority
                         sizes="(min-width: 768px) 60vw, 100vw"
                         className="object-cover"
                         style={{
-                            objectPosition: "50% 36%",
-                            filter: "contrast(1.08) brightness(0.8) saturate(0.9)",
+                            objectPosition: "50% 6%",
+                            filter: "contrast(1.05) brightness(0.95)",
                         }}
                     />
                 </motion.div>

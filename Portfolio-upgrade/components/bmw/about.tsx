@@ -25,12 +25,12 @@ export function BmwAbout() {
                     <figure className="bg-[#1a1a1a]">
                         <div className="relative aspect-[4/5] overflow-hidden">
                             <Image
-                                src={profile.photo}
-                                alt={`${profile.name}, portrait`}
+                                src="/profile-garden.jpg"
+                                alt={`${profile.name}, arms crossed in a garden`}
                                 fill
                                 sizes="(min-width: 1024px) 36vw, 90vw"
                                 className="object-cover"
-                                style={{ objectPosition: "50% 12%", filter: "grayscale(1) contrast(1.1) brightness(0.9)" }}
+                                style={{ objectPosition: "50% 22%", filter: "grayscale(1) contrast(1.1) brightness(0.92)" }}
                             />
                             <span className="m-stripe absolute inset-x-0 bottom-0" />
                         </div>

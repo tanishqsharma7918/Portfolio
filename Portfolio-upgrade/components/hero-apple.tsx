@@ -16,12 +16,21 @@ import { GlideLink } from "@/components/ui/glide-button"
 const GLIDE = [0.16, 1, 0.3, 1] as const
 
 /**
- * Two frames for the gallery. The outdoor one leads: warm light and open sky
- * sit better on a white page than a studio backdrop does. Both are portrait
- * photographs, so they are shown whole in a portrait frame instead of being
- * cropped to a landscape screen, which is what made them soft and oversized.
+ * The gallery: six portrait photographs, each shown whole in a portrait frame
+ * instead of being cropped to a landscape screen. The outdoor frames lead —
+ * warm light and open sky sit better on a white page than a studio backdrop.
+ * `position` picks the part of each photo that stays in frame; `zoom` pushes
+ * one frame in a little so its edge falls outside the card.
  */
-const SLIDES = [
+const SLIDES: {
+    src: string
+    alt: string
+    position: string
+    zoom?: number
+    origin?: string
+    title: string
+    sub: string
+}[] = [
     {
         src: "/profile-rooftop.webp",
         alt: `${profile.name}, outdoors`,
@@ -30,11 +39,41 @@ const SLIDES = [
         sub: "Semantic caching. Smaller prompts. One second.",
     },
     {
+        src: "/profile-garden.jpg",
+        alt: `${profile.name}, arms crossed in a garden`,
+        position: "50% 30%",
+        title: `Hi, I\u2019m ${profile.firstName}.`,
+        sub: `${profile.role} \u00b7 ${profile.shortLocation}`,
+    },
+    {
+        src: "/profile-dark.jpg",
+        alt: `${profile.name}, studio portrait`,
+        position: "50% 10%",
+        title: "Open to new roles.",
+        sub: "Data science, ML engineering and analytics.",
+    },
+    {
+        src: "/profile-terrace.webp",
+        alt: `${profile.name}, on a terrace`,
+        position: "35% 30%",
+        zoom: 1.15,
+        origin: "25% 25%",
+        title: "Systems that earn their keep.",
+        sub: "Agentic pipelines, text-to-SQL and retrieval.",
+    },
+    {
+        src: "/profile-standing.jpg",
+        alt: `${profile.name}, standing`,
+        position: "50% 10%",
+        title: "Let\u2019s build something worth measuring.",
+        sub: profile.email,
+    },
+    {
         src: profile.photo,
         alt: `${profile.name}, portrait`,
         position: "50% 10%",
-        title: "Open to new roles.",
-        sub: `${profile.role} · ${profile.shortLocation}`,
+        title: "Analytics with an engineer\u2019s hands.",
+        sub: "MSc Business Analytics \u00b7 University of Birmingham",
     },
 ]
 
@@ -268,7 +307,13 @@ export function AppleHero() {
                                     sizes="(min-width: 900px) 40vw, 80vw"
                                     draggable={false}
                                     className="select-none object-cover"
-                                    style={{ objectPosition: SLIDES[slide].position }}
+                                    style={{
+                                        objectPosition: SLIDES[slide].position,
+                                        transform: SLIDES[slide].zoom
+                                            ? `scale(${SLIDES[slide].zoom})`
+                                            : undefined,
+                                        transformOrigin: SLIDES[slide].origin,
+                                    }}
                                 />
                             </motion.div>
                         </AnimatePresence>
