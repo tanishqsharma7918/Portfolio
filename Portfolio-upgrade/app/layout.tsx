@@ -1,34 +1,44 @@
 import type { Metadata, Viewport } from "next"
-import { Barlow_Condensed, Inter, JetBrains_Mono } from "next/font/google"
+import { EB_Garamond, Inter, JetBrains_Mono, Saira } from "next/font/google"
 import "./globals.css"
 
 import { MotionProvider } from "@/components/motion-provider"
-import { ThemeProvider } from "@/components/theme-provider"
 import { SmoothScroll } from "@/components/smooth-scroll"
-import { Cursor } from "@/components/cursor"
-import { Grain } from "@/components/grain"
 import { Preloader } from "@/components/preloader"
-import { Galaxy } from "@/components/galaxy"
 import { Hud } from "@/components/hud"
 import { profile } from "@/lib/content"
 
-const sans = Inter({
+// Three families with three jobs, and they do not trade places:
+//   display — headlines and the wordmark, capitals, wide tracking
+//   text    — running copy, a serif
+//   mono    — buttons, navigation, captions
+// Open substitutes for the marque's own faces; the split matters more than
+// the exact letterforms.
+const display = Saira({
     subsets: ["latin"],
-    variable: "--font-sans",
+    weight: ["300", "400"],
+    variable: "--font-display",
     display: "swap",
 })
 
-// Display face. A condensed grotesque set in capitals is the closest freely
-// licensed relative of the D-DIN cut the mission-control look is built on.
-const display = Barlow_Condensed({
+const text = EB_Garamond({
     subsets: ["latin"],
-    weight: ["500", "600", "700"],
-    variable: "--font-display",
+    weight: ["400"],
+    style: ["normal", "italic"],
+    variable: "--font-text",
+    display: "swap",
+})
+
+// The second look's face. On Apple hardware the system font takes over first.
+const ui = Inter({
+    subsets: ["latin"],
+    variable: "--font-ui",
     display: "swap",
 })
 
 const mono = JetBrains_Mono({
     subsets: ["latin"],
+    weight: ["400"],
     variable: "--font-mono",
     display: "swap",
 })
@@ -68,10 +78,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-    themeColor: [
-        { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-        { media: "(prefers-color-scheme: dark)", color: "#000000" },
-    ],
+    themeColor: "#000000",
     width: "device-width",
     initialScale: 1,
 }
@@ -80,43 +87,33 @@ export default function RootLayout({
     children,
 }: Readonly<{ children: React.ReactNode }>) {
     return (
-        <html lang="en" suppressHydrationWarning>
+        <html lang="en" className="dark" suppressHydrationWarning>
             <head>
-                {/* Applied before first paint, so a stored accent never flashes
-                    violet on the way in. */}
+                {/* Applied before first paint, so a stored look never flashes
+                    the other one on the way in. */}
                 <script
                     dangerouslySetInnerHTML={{
-                        __html: `try{var a=localStorage.getItem("accent-theme");if(a)document.documentElement.dataset.accent=a}catch(e){}`,
+                        __html: `try{if(localStorage.getItem("skin")==="apple")document.documentElement.dataset.theme="apple"}catch(e){}`,
                     }}
                 />
             </head>
             <body
-                className={`${sans.variable} ${display.variable} ${mono.variable} font-sans antialiased`}
+                className={`${text.variable} ${display.variable} ${mono.variable} ${ui.variable} font-sans antialiased`}
             >
-                <ThemeProvider
-                    attribute="class"
-                    defaultTheme="dark"
-                    enableSystem
-                    disableTransitionOnChange
+                <a
+                    href="#work"
+                    className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[300] focus:rounded-full focus:border focus:border-fg focus:bg-bg focus:px-5 focus:py-3 focus:font-mono focus:text-xs focus:uppercase focus:tracking-[0.2em] focus:text-fg"
                 >
-                    <a
-                        href="#work"
-                        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[300] focus:rounded-full focus:bg-fg focus:px-5 focus:py-3 focus:text-sm focus:text-bg"
-                    >
-                        Skip to content
-                    </a>
+                    Skip to content
+                </a>
 
-                    <MotionProvider>
-                        <Preloader />
-                        <SmoothScroll />
-                        <Galaxy />
-                        <Grain />
-                        <Cursor />
-                        <Hud />
+                <MotionProvider>
+                    <Preloader />
+                    <SmoothScroll />
+                    <Hud />
 
-                        {children}
-                    </MotionProvider>
-                </ThemeProvider>
+                    {children}
+                </MotionProvider>
             </body>
         </html>
     )

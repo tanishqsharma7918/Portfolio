@@ -21,25 +21,25 @@ const config = {
                 line: "rgb(var(--line) / <alpha-value>)",
                 accent: "rgb(var(--accent) / <alpha-value>)",
                 gold: "rgb(var(--gold) / <alpha-value>)",
+                body: "rgb(var(--body) / <alpha-value>)",
             },
             fontFamily: {
-                sans: ["var(--font-sans)", "system-ui", "sans-serif"],
-                display: ["var(--font-display)", "var(--font-sans)", "sans-serif"],
-                mono: ["var(--font-mono)", "ui-monospace", "monospace"],
+                sans: ["var(--font-text)", "Garamond", "Times New Roman", "serif"],
+                display: ["var(--font-display)", "-apple-system", "BlinkMacSystemFont", "sans-serif"],
+                mono: ["var(--font-mono)", "ui-monospace", "SF Mono", "monospace"],
             },
             fontSize: {
-                "display": ["clamp(3.25rem, 11vw, 10.5rem)", { lineHeight: "0.86", letterSpacing: "0.005em" }],
-                "headline": ["clamp(2.6rem, 7vw, 6rem)", { lineHeight: "0.9", letterSpacing: "0.005em" }],
-                "title": ["clamp(1.5rem, 2.6vw, 2.25rem)", { lineHeight: "1", letterSpacing: "0.02em" }],
-                "eyebrow": ["0.75rem", { lineHeight: "1", letterSpacing: "0.26em" }],
+                display: ["clamp(2.5rem, 7.2vw, 6.5rem)", { lineHeight: "1.06", letterSpacing: "0.06em" }],
+                headline: ["clamp(2rem, 4.6vw, 3.75rem)", { lineHeight: "1.12", letterSpacing: "0.05em" }],
+                title: ["clamp(1.15rem, 1.8vw, 1.5rem)", { lineHeight: "1.3", letterSpacing: "0.05em" }],
+                eyebrow: ["0.6875rem", { lineHeight: "1.4", letterSpacing: "0.2em" }],
             },
-            // Mission-control geometry: square-cornered surfaces, with pills
-            // reserved for the ghost buttons.
+            // Rectangles everywhere; the only round things are buttons.
             borderRadius: {
-                xl: "2px",
-                "2xl": "2px",
-                "3xl": "2px",
-                "4xl": "2px",
+                xl: "0",
+                "2xl": "0",
+                "3xl": "0",
+                "4xl": "0",
             },
             transitionTimingFunction: {
                 glide: "cubic-bezier(0.16, 1, 0.3, 1)",

@@ -8,22 +8,20 @@ import { Magnetic } from "./magnetic"
 type Variant = "solid" | "outline" | "ghost"
 
 const base =
-    "group/btn relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-full border-2 " +
-    "px-8 py-4 font-display text-[0.8125rem] font-semibold uppercase tracking-[0.22em] transition-colors duration-500 ease-glide " +
+    "pill group/btn relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-full border " +
+    "px-8 py-3.5 font-mono text-[0.8125rem] uppercase tracking-[0.18em] transition-colors duration-700 ease-glide " +
     "disabled:pointer-events-none disabled:opacity-50"
 
-// Ghost pills only: an outline that floods with the ink colour on hover.
+// One button: a transparent pill with a 1px white outline. The variants only
+// change how loud the outline is.
 const variants: Record<Variant, string> = {
     solid: "border-fg text-fg",
-    outline: "border-fg/35 text-fg hover:border-fg",
+    outline: "border-fg/40 text-fg hover:border-fg",
     ghost: "border-transparent text-fg",
 }
 
-/**
- * The fill sweeps up from the bottom on hover and, critically, sweeps
- * *out through the top* on leave — so the motion never reverses, which is
- * what makes it read as expensive rather than as a hover state.
- */
+/** The ink floods up from the bottom on hover and leaves through the top, so
+ *  the motion never reverses. */
 function Fill() {
     return (
         <span

@@ -8,15 +8,13 @@ import { Reveal } from "@/components/ui/reveal"
 const GLIDE = [0.16, 1, 0.3, 1] as const
 
 /**
- * A 3px bar and a bare percentage said almost nothing — a number with no
- * unit is not evidence. Each capability now carries how often it is actually
- * used and one line on what that means in practice, and the meter is a
- * segmented track so the level is legible at a glance rather than needing
- * the label read alongside it.
+ * Two columns of specification. Depth is a single hairline filled to the
+ * level — read it like a gauge, not a loading bar. Tooling is plain text in
+ * the caption voice, grouped under a title with a rule above each group.
  */
 export function Skills() {
     return (
-        <section id="skills" className="shell scroll-mt-24 py-24 md:py-32">
+        <section id="skills" className="shell scroll-mt-24 py-24 md:py-[7.5rem]">
             <SectionHeading
                 eyebrow="Capabilities"
                 index="05"
@@ -24,36 +22,41 @@ export function Skills() {
                 lead="What I reach for daily, and what each of these actually buys in production."
             />
 
-            <div className="mt-16 grid gap-14 lg:mt-24 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-20">
-                {/* Depth */}
+            <div className="mt-20 grid gap-20 lg:mt-28 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-24">
                 <div className="flex flex-col">
                     <Reveal>
-                        <div className="mb-8 flex items-baseline justify-between border-b border-fg/10 pb-4">
+                        <div className="mb-2 flex items-baseline justify-between">
                             <span className="eyebrow">Depth</span>
                             <span className="eyebrow">Cadence</span>
                         </div>
                     </Reveal>
 
-                    <div className="flex flex-col gap-8">
+                    <div className="flex flex-col">
                         {proficiency.map((skill, i) => (
-                            <Reveal key={skill.name} delay={i * 0.06}>
-                                <div className="group">
+                            <Reveal key={skill.name} delay={i * 0.05}>
+                                <div className="border-t border-fg/15 py-7 first:mt-4">
                                     <div className="flex items-baseline justify-between gap-6">
-                                        <h3 className="font-display text-xl font-semibold uppercase tracking-[0.1em]">{skill.name}</h3>
+                                        <h3 className="text-title">{skill.name}</h3>
                                         <span
-                                            className={`shrink-0 border px-2.5 py-1 font-display text-xs font-medium uppercase tracking-[0.18em] ${
-                                                skill.level === "Daily"
-                                                    ? "border-fg text-fg"
-                                                    : "border-fg/20 text-muted"
+                                            className={`eyebrow shrink-0 ${
+                                                skill.level === "Daily" ? "!text-fg" : ""
                                             }`}
                                         >
                                             {skill.level}
                                         </span>
                                     </div>
 
-                                    <Meter value={skill.value} delay={0.1 + i * 0.07} />
+                                    <div className="relative mt-5 h-px w-full bg-fg/15" aria-hidden="true">
+                                        <motion.span
+                                            className="absolute inset-y-0 left-0 w-full origin-left bg-fg"
+                                            initial={{ scaleX: 0 }}
+                                            whileInView={{ scaleX: skill.value / 100 }}
+                                            viewport={{ once: true, margin: "-10% 0px" }}
+                                            transition={{ duration: 1.6, delay: 0.1 + i * 0.06, ease: GLIDE }}
+                                        />
+                                    </div>
 
-                                    <p className="mt-3 max-w-lg text-pretty text-[0.83rem] leading-relaxed text-muted">
+                                    <p className="mt-4 max-w-lg text-pretty text-base leading-relaxed text-muted">
                                         {skill.note}
                                     </p>
                                 </div>
@@ -62,10 +65,9 @@ export function Skills() {
                     </div>
                 </div>
 
-                {/* Tooling */}
-                <div className="flex flex-col gap-5">
+                <div className="flex flex-col">
                     <Reveal>
-                        <div className="mb-3 flex items-baseline justify-between border-b border-fg/10 pb-4">
+                        <div className="mb-2 flex items-baseline justify-between">
                             <span className="eyebrow">Tooling</span>
                             <span className="eyebrow">
                                 {skillGroups.reduce((n, g) => n + g.items.length, 0)} tools
@@ -74,58 +76,20 @@ export function Skills() {
                     </Reveal>
 
                     {skillGroups.map((group, i) => (
-                        <Reveal key={group.title} delay={i * 0.07}>
-                            <div className="panel p-6 transition-colors duration-500 hover:border-accent/25">
-                                <h3 className="font-display text-xl font-semibold uppercase tracking-[0.1em]">{group.title}</h3>
-                                <p className="mt-1.5 text-pretty text-[0.83rem] leading-relaxed text-muted">
+                        <Reveal key={group.title} delay={i * 0.06}>
+                            <div className="border-t border-fg/15 py-7 first:mt-4">
+                                <h3 className="text-title">{group.title}</h3>
+                                <p className="mt-2 text-pretty text-base leading-relaxed text-muted">
                                     {group.blurb}
                                 </p>
-                                <div className="mt-5 flex flex-wrap gap-2">
-                                    {group.items.map((item) => (
-                                        <span
-                                            key={item}
-                                            className="border border-fg/20 px-3 py-1.5 font-display text-[0.8125rem] font-medium uppercase tracking-[0.14em] text-muted transition-all duration-500 ease-glide hover:-translate-y-0.5 hover:border-fg hover:text-fg"
-                                        >
-                                            {item}
-                                        </span>
-                                    ))}
-                                </div>
+                                <p className="eyebrow mt-5 !text-fg/85 leading-loose">
+                                    {group.items.join("  /  ")}
+                                </p>
                             </div>
                         </Reveal>
                     ))}
                 </div>
             </div>
         </section>
-    )
-}
-
-/* ------------------------------------------------------------------ */
-
-const SEGMENTS = 20
-
-/** Segmented track — reads as a level, not as a loading bar. */
-function Meter({ value, delay }: { value: number; delay: number }) {
-    const filled = Math.round((value / 100) * SEGMENTS)
-
-    return (
-        <div className="mt-4 flex gap-[3px]" aria-hidden="true">
-            {Array.from({ length: SEGMENTS }, (_, i) => (
-                <motion.span
-                    key={i}
-                    initial={{ opacity: 0.4, scaleY: 0.55 }}
-                    whileInView={{
-                        opacity: i < filled ? 1 : 0.4,
-                        scaleY: i < filled ? 1 : 0.55,
-                    }}
-                    viewport={{ once: true, margin: "-12% 0px" }}
-                    transition={{ duration: 0.45, delay: delay + i * 0.022, ease: GLIDE }}
-                    className={`h-2.5 flex-1 ${
-                        i < filled
-                            ? "bg-fg"
-                            : "bg-fg/30"
-                    }`}
-                />
-            ))}
-        </div>
     )
 }

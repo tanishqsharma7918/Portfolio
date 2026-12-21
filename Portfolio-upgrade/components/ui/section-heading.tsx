@@ -5,6 +5,10 @@ import { DrawLine } from "./draw-line"
 import { Scramble } from "./scramble"
 import { MaskLines, Reveal } from "./reveal"
 
+/**
+ * A caption, a hairline that draws itself, and a wide-tracked headline. The
+ * index is the chapter number the corner indicator also shows.
+ */
 export function SectionHeading({
     eyebrow,
     index,
@@ -14,7 +18,6 @@ export function SectionHeading({
     action,
 }: {
     eyebrow: string
-    /** Chapter number, printed as "03" beside the label. */
     index?: string
     lines: string[]
     lead?: string
@@ -56,7 +59,7 @@ export function SectionHeading({
                     {lead ? (
                         <Reveal delay={0.15}>
                             <p
-                                className={`mt-7 max-w-xl text-pretty text-base leading-relaxed text-muted md:text-lg ${centered ? "mx-auto" : ""}`}
+                                className={`mt-7 max-w-xl text-pretty text-lg leading-relaxed text-body md:text-xl ${centered ? "mx-auto" : ""}`}
                             >
                                 {lead}
                             </p>

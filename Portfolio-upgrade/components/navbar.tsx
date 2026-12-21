@@ -4,14 +4,17 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-
 import Link from "next/link"
 import { useEffect, useState } from "react"
 import { navLinks, profile } from "@/lib/content"
-import { Magnetic } from "@/components/ui/magnetic"
-import { BrandMark } from "@/components/ui/brand-mark"
 import { lockScroll, unlockScroll } from "@/lib/scroll-lock"
-import { ThemeSwitcher } from "@/components/theme-switcher"
+import { SkinToggle } from "@/components/skin-toggle"
 
 const GLIDE = [0.16, 1, 0.3, 1] as const
 const sectionIds = navLinks.map((l) => l.href.replace("#", ""))
 
+/**
+ * Three things on a transparent bar: MENU on the left, the wordmark centred,
+ * the way out on the right. Nothing else. The menu is a full-screen sheet at
+ * every width — there is no second, desktop-only navigation to maintain.
+ */
 export function Navbar() {
     const [scrolled, setScrolled] = useState(false)
     const [hidden, setHidden] = useState(false)
@@ -22,12 +25,9 @@ export function Navbar() {
     useMotionValueEvent(scrollY, "change", (y) => {
         const prev = scrollY.getPrevious() ?? 0
         setScrolled(y > 40)
-        // Hide on the way down, reveal the moment the user reverses — the
-        // nav should never be in the way of reading.
         setHidden(y > 320 && y > prev)
     })
 
-    /* Active-section tracking drives the sliding pill indicator. */
     useEffect(() => {
         const observer = new IntersectionObserver(
             (entries) => {
@@ -45,13 +45,10 @@ export function Navbar() {
         return () => observer.disconnect()
     }, [])
 
-    /* Lock the page while the overlay menu is open. */
     useEffect(() => {
         if (open) lockScroll()
         else unlockScroll()
-        return () => {
-            unlockScroll()
-        }
+        return () => unlockScroll()
     }, [open])
 
     useEffect(() => {
@@ -60,105 +57,61 @@ export function Navbar() {
         return () => window.removeEventListener("keydown", onKey)
     }, [])
 
+    const label = "font-mono text-xs uppercase tracking-[0.2em] text-fg"
+
     return (
         <>
             <motion.header
-                className="fixed inset-x-0 top-0 z-[100] flex justify-center"
-                animate={{ y: hidden && !open ? -110 : 0 }}
+                className="fixed inset-x-0 top-0 z-[100]"
+                animate={{ y: hidden && !open ? -80 : 0 }}
                 transition={{ duration: 0.6, ease: GLIDE }}
             >
-                <motion.nav
-                    className={`flex w-full items-center justify-between px-5 py-3 transition-all duration-700 ease-glide md:px-10 ${
-                        scrolled ? "glass-strong border-x-0 border-t-0" : "border border-transparent"
+                <nav
+                    className={`relative grid h-14 grid-cols-[1fr_auto_1fr] items-center px-5 transition-colors duration-700 md:h-16 md:px-10 ${
+                        scrolled && !open
+                            ? "border-b border-fg/15 bg-bg/80 backdrop-blur-md"
+                            : "border-b border-transparent"
                     }`}
                 >
+                    <button
+                        onClick={() => setOpen((v) => !v)}
+                        aria-expanded={open}
+                        aria-label={open ? "Close menu" : "Open menu"}
+                        className={`${label} justify-self-start transition-opacity hover:opacity-60`}
+                    >
+                        {open ? "Close" : "Menu"}
+                    </button>
+
                     <Link
                         href="#home"
-                        className="group flex items-center pl-1 pr-4"
+                        onClick={() => setOpen(false)}
                         aria-label="Back to top"
+                        className="font-display text-sm uppercase tracking-[0.43em] text-fg md:text-[0.9375rem]"
                     >
-                        <BrandMark />
-                        <span className="sr-only">{profile.name}</span>
+                        {profile.name}
                     </Link>
 
-                    {/* Desktop links with a shared sliding indicator */}
-                    <div className="hidden items-center gap-1 lg:flex">
-                        {navLinks.map((link) => {
-                            const id = link.href.replace("#", "")
-                            const isActive = activeId === id
-                            return (
-                                <Link
-                                    key={link.name}
-                                    href={link.href}
-                                    className="relative px-4 py-2 font-display text-[0.8125rem] font-medium uppercase tracking-[0.22em] text-muted transition-colors duration-300 hover:text-fg"
-                                >
-                                    {isActive && (
-                                        <motion.span
-                                            layoutId="nav-pill"
-                                            className="absolute inset-x-4 -bottom-0.5 h-px bg-fg"
-                                            transition={{ type: "spring", stiffness: 380, damping: 34 }}
-                                        />
-                                    )}
-                                    <span
-                                        className={`relative z-10 ${isActive ? "text-fg" : ""}`}
-                                    >
-                                        {link.name}
-                                    </span>
-                                </Link>
-                            )
-                        })}
-                    </div>
-
-                    <div className="flex items-center gap-2">
-                        <ThemeSwitcher />
-
-                        <Magnetic strength={0.2} className="hidden lg:block">
-                            <Link
-                                href="#contact"
-                                className="inline-flex items-center rounded-full border-2 border-fg px-5 py-2 font-display text-xs font-semibold uppercase tracking-[0.22em] text-fg transition-colors duration-500 ease-glide hover:bg-fg hover:text-bg"
-                            >
-                                Contact
-                            </Link>
-                        </Magnetic>
-
-                        <button
-                            onClick={() => setOpen((v) => !v)}
-                            aria-label={open ? "Close menu" : "Open menu"}
-                            aria-expanded={open}
-                            className="flex h-10 w-10 items-center justify-center rounded-full ring-1 ring-inset ring-fg/10 transition-colors hover:bg-fg/5 lg:hidden"
+                    <div className="flex items-center gap-5 justify-self-end md:gap-7">
+                        <Link
+                            href="#contact"
+                            onClick={() => setOpen(false)}
+                            className={`${label} transition-opacity hover:opacity-60`}
                         >
-                            <span className="relative flex h-3 w-4 flex-col justify-between">
-                                <motion.span
-                                    className="block h-px w-full bg-fg"
-                                    animate={open ? { rotate: 45, y: 5.5 } : { rotate: 0, y: 0 }}
-                                    transition={{ duration: 0.4, ease: GLIDE }}
-                                />
-                                <motion.span
-                                    className="block h-px w-full bg-fg"
-                                    animate={open ? { opacity: 0 } : { opacity: 1 }}
-                                    transition={{ duration: 0.25 }}
-                                />
-                                <motion.span
-                                    className="block h-px w-full bg-fg"
-                                    animate={open ? { rotate: -45, y: -5.5 } : { rotate: 0, y: 0 }}
-                                    transition={{ duration: 0.4, ease: GLIDE }}
-                                />
-                            </span>
-                        </button>
+                            Contact
+                        </Link>
+                        <SkinToggle />
                     </div>
-                </motion.nav>
+                </nav>
             </motion.header>
 
-            <MobileMenu open={open} onClose={() => setOpen(false)} activeId={activeId} />
+            <MenuSheet open={open} onClose={() => setOpen(false)} activeId={activeId} />
         </>
     )
 }
 
 /* ------------------------------------------------------------------ */
 
-/* ------------------------------------------------------------------ */
-
-function MobileMenu({
+function MenuSheet({
     open,
     onClose,
     activeId,
@@ -171,35 +124,38 @@ function MobileMenu({
         <AnimatePresence>
             {open && (
                 <motion.div
-                    className="fixed inset-0 z-[95] flex flex-col justify-between bg-bg/90 px-6 pb-10 pt-28 backdrop-blur-2xl lg:hidden"
+                    className="fixed inset-0 z-[95] flex flex-col justify-between bg-bg px-6 pb-10 pt-28 md:px-10"
                     initial={{ clipPath: "inset(0 0 100% 0)" }}
                     animate={{ clipPath: "inset(0 0 0% 0)" }}
                     exit={{ clipPath: "inset(0 0 100% 0)" }}
-                    transition={{ duration: 0.75, ease: GLIDE }}
+                    transition={{ duration: 0.9, ease: GLIDE }}
                 >
-                    <nav className="flex flex-col">
+                    <nav className="group/menu flex flex-col">
                         {navLinks.map((link, i) => {
                             const id = link.href.replace("#", "")
                             return (
-                                <div key={link.name} className="line-clip border-b border-fg/10">
+                                <div key={link.name} className="line-clip">
                                     <motion.div
                                         initial={{ y: "110%" }}
                                         animate={{ y: "0%" }}
                                         exit={{ y: "110%" }}
                                         transition={{
-                                            duration: 0.8,
+                                            duration: 0.9,
                                             ease: GLIDE,
-                                            delay: open ? 0.12 + i * 0.06 : 0,
+                                            delay: open ? 0.18 + i * 0.06 : 0,
                                         }}
                                     >
                                         <Link
                                             href={link.href}
                                             onClick={onClose}
-                                            className="flex items-baseline justify-between py-4"
+                                            className="group/link flex items-baseline gap-5 py-1.5 transition-opacity duration-500 group-hover/menu:opacity-35 hover:!opacity-100 md:gap-8"
                                         >
+                                            <span className="eyebrow w-8 shrink-0">
+                                                {String(i + 1).padStart(2, "0")}
+                                            </span>
                                             <span
-                                                className={`font-display text-[3.25rem] font-bold uppercase leading-none tracking-wide transition-colors ${
-                                                    activeId === id ? "text-accent" : "text-fg"
+                                                className={`font-display text-[clamp(2.25rem,7.5vw,5.5rem)] font-light uppercase leading-[1.05] tracking-[0.06em] transition-[letter-spacing] duration-700 ease-glide group-hover/link:tracking-[0.11em] ${
+                                                    activeId === id ? "text-fg" : "text-fg"
                                                 }`}
                                             >
                                                 {link.name}
@@ -212,21 +168,33 @@ function MobileMenu({
                     </nav>
 
                     <motion.div
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={{ opacity: 0, y: 16 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0 }}
-                        transition={{ duration: 0.6, delay: 0.4, ease: GLIDE }}
-                        className="flex flex-col gap-4"
+                        transition={{ duration: 0.7, delay: 0.5, ease: GLIDE }}
+                        className="flex flex-col gap-6 border-t border-fg/15 pt-6 md:flex-row md:items-end md:justify-between"
                     >
-                        <div className="hairline" />
-                        <a href={`mailto:${profile.email}`} className="text-sm text-muted">
-                            {profile.email}
-                        </a>
-                        <div className="flex gap-5 text-sm">
-                            <a href={profile.linkedin} target="_blank" rel="noreferrer noopener" className="link-underline">
+                        <div className="flex flex-col gap-2">
+                            <span className="eyebrow">{profile.location}</span>
+                            <a href={`mailto:${profile.email}`} className="text-lg text-fg">
+                                {profile.email}
+                            </a>
+                        </div>
+                        <div className="flex gap-8">
+                            <a
+                                href={profile.linkedin}
+                                target="_blank"
+                                rel="noreferrer noopener"
+                                className="eyebrow !text-fg link-underline"
+                            >
                                 LinkedIn
                             </a>
-                            <a href={profile.github} target="_blank" rel="noreferrer noopener" className="link-underline">
+                            <a
+                                href={profile.github}
+                                target="_blank"
+                                rel="noreferrer noopener"
+                                className="eyebrow !text-fg link-underline"
+                            >
                                 GitHub
                             </a>
                         </div>
