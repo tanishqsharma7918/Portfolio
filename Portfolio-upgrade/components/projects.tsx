@@ -28,7 +28,7 @@ export function Projects() {
                     eyebrow="Selected work"
                     index="03"
                     lines={["Systems that", "earn their keep"]}
-                    lead="Five builds where the measurable outcome mattered more than the demo. Open any one for the full case study."
+                    lead="Six builds where the measurable outcome mattered more than the demo. Open any one for the full case study."
                 />
             </div>
 
@@ -253,7 +253,7 @@ function Band({ project, onOpen }: { project: Project; onOpen: () => void }) {
 
 /* ------------------------------------------------------------------ */
 
-function CaseStudy({ project, onClose }: { project: Project | null; onClose: () => void }) {
+export function CaseStudy({ project, onClose }: { project: Project | null; onClose: () => void }) {
     useEffect(() => {
         if (!project) return
         lockScroll()

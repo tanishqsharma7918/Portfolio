@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next"
-import { EB_Garamond, Inter, JetBrains_Mono, Saira } from "next/font/google"
+import { Inter, JetBrains_Mono } from "next/font/google"
 import "./globals.css"
 
 import { MotionProvider } from "@/components/motion-provider"
@@ -8,28 +8,9 @@ import { Preloader } from "@/components/preloader"
 import { Hud } from "@/components/hud"
 import { profile } from "@/lib/content"
 
-// Three families with three jobs, and they do not trade places:
-//   display — headlines and the wordmark, capitals, wide tracking
-//   text    — running copy, a serif
-//   mono    — buttons, navigation, captions
-// Open substitutes for the marque's own faces; the split matters more than
-// the exact letterforms.
-const display = Saira({
-    subsets: ["latin"],
-    weight: ["300", "400"],
-    variable: "--font-display",
-    display: "swap",
-})
-
-const text = EB_Garamond({
-    subsets: ["latin"],
-    weight: ["400"],
-    style: ["normal", "italic"],
-    variable: "--font-text",
-    display: "swap",
-})
-
-// The second look's face. On Apple hardware the system font takes over first.
+// One variable sans, used at unusually fine weights (320, 340, 480, 540...),
+// and one mono for the small uppercase labels. Open stand-ins for the
+// marque's own faces.
 const ui = Inter({
     subsets: ["latin"],
     variable: "--font-ui",
@@ -78,7 +59,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-    themeColor: "#000000",
+    themeColor: "#ffffff",
     width: "device-width",
     initialScale: 1,
 }
@@ -87,7 +68,7 @@ export default function RootLayout({
     children,
 }: Readonly<{ children: React.ReactNode }>) {
     return (
-        <html lang="en" className="dark" suppressHydrationWarning>
+        <html lang="en" data-theme="figma" suppressHydrationWarning>
             <head>
                 {/* Applied before first paint, so a stored look never flashes
                     the other one on the way in. */}
@@ -98,7 +79,7 @@ export default function RootLayout({
                 />
             </head>
             <body
-                className={`${text.variable} ${display.variable} ${mono.variable} ${ui.variable} font-sans antialiased`}
+                className={`${ui.variable} ${mono.variable} font-sans antialiased`}
             >
                 <a
                     href="#work"

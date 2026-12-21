@@ -39,8 +39,8 @@ export const loader = {
 export const intro = {
     lines: [
         "I build machine learning systems that have to answer correctly, quickly, and at a cost someone is willing to pay.",
-        "At Culinda I lead two AI platforms that let people query eleven database systems in plain English — FastAPI services with GPT-4o and Claude behind a provider-agnostic orchestration layer, semantic caching, and a validation layer that refuses to run anything destructive.",
-        "Before that, an MSc in Business Analytics at Birmingham and a Computer Science degree, then analytics and data engineering across consulting, workforce reporting and healthcare in the UK and India.",
+        "At Recroid I'm one of the main developers behind a hiring platform used by 32,000+ job seekers. I build the AI at its core, from resume parsing to semantic matching across 150,000+ live roles, and the pipeline that keeps that feed fresh.",
+        "Before that, at Culinda, I built text-to-SQL platforms that let people query eleven database systems in plain English. My background is an MSc in Business Analytics at Birmingham, a Computer Science degree, and analytics and data engineering across consulting, workforce reporting and healthcare in the UK and India.",
     ],
 }
 
@@ -78,8 +78,32 @@ export type Project = {
 
 export const projects: Project[] = [
     {
-        id: "agentic-rag",
+        id: "recroid",
         index: "01",
+        title: "Recroid",
+        subtitle: "One place for the whole hiring journey",
+        year: "2026",
+        summary:
+            "A live hiring platform that takes people from the first job search to a signed offer. I'm one of its main developers and work on the AI at the heart of the product.",
+        highlights: [
+            "Semantic job matching with pgvector, so people find roles by meaning and not only by keyword.",
+            "Resume parsing and tailoring, plus interview preparation, for job seekers.",
+            "Job pipeline across 100+ sources with deduplication and circuit breakers. Over 90% of roles come straight from employers' own career boards.",
+            "AI-generated and auto-graded assessments, browser-based proctoring and native e-sign offers for recruiters.",
+        ],
+        stack: ["Next.js", "PostgreSQL", "pgvector", "Redis", "BullMQ"],
+        metrics: [
+            { value: "150K+", label: "Live roles" },
+            { value: "100+", label: "Job sources" },
+            { value: "32K+", label: "Job seekers" },
+        ],
+        live: "https://recroid.com",
+        linkNote: "Live product, source is private",
+        accent: "249 115 22",
+    },
+    {
+        id: "agentic-rag",
+        index: "02",
         title: "Agentic RAG System",
         subtitle: "Multi-tool orchestration across fragmented data",
         year: "2025",
@@ -102,7 +126,7 @@ export const projects: Project[] = [
     },
     {
         id: "ai-daily-digest",
-        index: "02",
+        index: "03",
         title: "AI Daily Digest",
         subtitle: "Hunter Bot — autonomous briefing pipeline",
         year: "2025",
@@ -125,7 +149,7 @@ export const projects: Project[] = [
     },
     {
         id: "competitor-analysis-engine",
-        index: "03",
+        index: "04",
         title: "Competitor Analysis Engine",
         subtitle: "Market intelligence without the consulting invoice",
         year: "2025",
@@ -150,7 +174,7 @@ export const projects: Project[] = [
     },
     {
         id: "rag-mcp-chatbot",
-        index: "04",
+        index: "05",
         title: "RAG-MCP Chatbot",
         subtitle: "Grounded answers for ML and data engineering",
         year: "2025",
@@ -172,7 +196,7 @@ export const projects: Project[] = [
     },
     {
         id: "nhs-dashboards",
-        index: "05",
+        index: "06",
         title: "NHS Dashboard Suite",
         subtitle: "Two audiences, one data model",
         year: "2024",
@@ -198,6 +222,7 @@ export const projects: Project[] = [
 export type Experience = {
     role: string
     company: string
+    url?: string
     location: string
     period: string
     current?: boolean
@@ -207,13 +232,29 @@ export type Experience = {
 
 export const experience: Experience[] = [
     {
+        role: "Founding Engineer (AI)",
+        company: "Recroid",
+        url: "https://recroid.com",
+        location: "India",
+        period: "Aug 2026 — Present",
+        current: true,
+        points: [
+            "One of five founding team members and one of the main developers of Recroid, a hiring platform that runs from the first job search to a signed offer, for 32,000+ job seekers.",
+            "Built the AI candidates rely on: resume parsing and tailoring, semantic job matching with pgvector across 150,000+ live roles, and interview preparation.",
+            "Engineered the pipeline behind the live job feed: 100+ sources, over 90% of roles pulled straight from employers' own career boards, with deduplication and circuit breakers that keep it running when a source fails.",
+            "Kept the feed fresh: on a normal day it adds 6,000+ new roles and retires 10,000+ stale ones.",
+            "Shipped the recruiter side: AI-generated and auto-graded assessments, browser-based proctoring, hiring pipelines, native e-sign offers, and role-based access with audit trails.",
+            "Own release quality: find the root cause of high-priority bugs, fix them at the source, and test critical journeys across devices before release.",
+        ],
+        tags: ["Next.js", "PostgreSQL", "pgvector", "Redis", "BullMQ"],
+    },
+    {
         role: "Machine Learning Engineer",
         company: "Culinda Inc.",
         location: "Hyderabad, India",
-        period: "Jan 2026 — Present",
-        current: true,
+        period: "Jan 2026 — Jul 2026",
         points: [
-            "Lead development of two enterprise AI platforms, MagixDB and Nighthawk, providing text-to-SQL and natural language querying across 11+ database systems on FastAPI with GPT-4o and Claude.",
+            "Led development of two enterprise AI platforms, MagixDB and Nighthawk, providing text-to-SQL and natural language querying across 11+ database systems on FastAPI with GPT-4o and Claude.",
             "Built an orchestration layer that switches between OpenAI and Anthropic models through environment configuration alone, so provider changes need no code changes.",
             "Designed a three-layer semantic cache — in-memory, Redis, then PostgreSQL with pgvector — matching at 0.85 cosine similarity. Query latency fell from 30 seconds to 1 second and LLM calls dropped from 10–11 per request to 1–2.",
             "Built a five-agent pipeline that answers questions across structured MySQL and unstructured MongoDB data, routing through multi-call classifiers and generating Plotly visualisations from the result.",
@@ -277,6 +318,7 @@ export const education = [
 ]
 
 export const certifications = [
+    { name: "Claude Certified Architect", issuer: "Anthropic", date: "2026" },
     { name: "Building with the Claude API", issuer: "Anthropic", date: "Mar 2026" },
     { name: "Introduction to Model Context Protocol", issuer: "Anthropic", date: "Mar 2026" },
     { name: "Introduction to Agent Skills", issuer: "Anthropic", date: "Mar 2026" },
@@ -297,7 +339,7 @@ export const skillGroups = [
         blurb: "The services and stores the models sit behind, and the pipelines that feed them.",
         items: [
             "Python", "FastAPI", "AsyncIO", "Pydantic", "PySpark", "Pandas",
-            "PostgreSQL", "MySQL", "MongoDB", "Redis", "sqlglot",
+            "PostgreSQL", "MySQL", "MongoDB", "Redis", "sqlglot", "Next.js", "BullMQ",
         ],
     },
     {

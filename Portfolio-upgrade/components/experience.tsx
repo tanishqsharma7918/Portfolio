@@ -6,6 +6,7 @@ import { Plus } from "lucide-react"
 import { experience } from "@/lib/content"
 import { SectionHeading } from "@/components/ui/section-heading"
 import { Reveal } from "@/components/ui/reveal"
+import { CompanyLink } from "@/components/ui/company-link"
 
 const GLIDE = [0.16, 1, 0.3, 1] as const
 
@@ -29,7 +30,7 @@ export function Experience() {
                     eyebrow="Experience"
                     index="04"
                     lines={["Where the work", "actually happened"]}
-                    lead="Four roles, most recent first. Open any one for what the work actually involved."
+                    lead="Five roles, most recent first. Open any one for what the work actually involved."
                 />
 
                 <div className="mt-20 flex flex-col md:mt-28">
@@ -63,17 +64,21 @@ function Row({
     return (
         <Reveal y={22} delay={index * 0.05}>
             <div className="group border-t border-fg/15">
-                <button
+                {/* The whole header toggles the row; the title is the one real
+                    button (so it is focusable) and the company can be a link. */}
+                <div
                     onClick={onToggle}
-                    aria-expanded={isOpen}
-                    className="grid w-full grid-cols-[1fr_auto] items-start gap-6 py-9 text-left md:grid-cols-[1fr_16rem_2.5rem] md:items-center md:gap-10 md:py-11"
+                    className="grid w-full cursor-pointer grid-cols-[1fr_auto] items-start gap-6 py-9 text-left md:grid-cols-[1fr_16rem_2.5rem] md:items-center md:gap-10 md:py-11"
                 >
                     <div className="min-w-0">
                         <h3 className="text-title transition-[letter-spacing] duration-700 ease-glide group-hover:tracking-[0.09em]">
-                            {job.role}
+                            <button type="button" aria-expanded={isOpen} className="text-left">
+                                {job.role}
+                            </button>
                         </h3>
                         <p className="eyebrow mt-3 !text-fg/80">
-                            {job.company} <span className="mx-1 text-fg/40">/</span> {job.location}
+                            <CompanyLink company={job.company} url={job.url} />{" "}
+                            <span className="mx-1 text-fg/40">/</span> {job.location}
                             {job.current ? (
                                 <span className="ml-4 inline-flex items-center gap-2 text-fg">
                                     <span className="h-1 w-1 rounded-full bg-fg" />
@@ -94,7 +99,7 @@ function Row({
                     >
                         <Plus className="h-4 w-4" />
                     </span>
-                </button>
+                </div>
 
                 <AnimatePresence initial={false}>
                     {isOpen && (

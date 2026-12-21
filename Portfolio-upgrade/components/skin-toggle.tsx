@@ -19,7 +19,7 @@ export function SkinToggle() {
     const ref = useRef<HTMLButtonElement | null>(null)
 
     function toggle() {
-        const next = skin === "apple" ? "bugatti" : "apple"
+        const next = skin === "apple" ? "figma" : "apple"
         const swap = () => {
             flushSync(() => applySkin(next))
             window.scrollTo(0, 0)

@@ -18,6 +18,11 @@ the current Bugatti-style build. They are excluded from the TypeScript project
 
 The complete SpaceX version also lives on the git branch `spacex-redesign`.
 
+The Bugatti look was replaced by the Figma look. It is saved whole in the local
+commit `751e40a` (branch `bugatti-redesign`); `git show 751e40a --stat` lists
+its files, and `extras/design/BUGATTI-DESIGN.md` is its spec. The Apple look
+still sits on top of that commit's base styles in `app/globals.css`.
+
 ## Putting the galaxy back
 
 1. Move `extras/components/galaxy.tsx` (and, if wanted, `grain.tsx`, `cursor.tsx`)

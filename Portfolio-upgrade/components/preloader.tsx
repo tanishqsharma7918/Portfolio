@@ -6,12 +6,13 @@ import { profile } from "@/lib/content"
 import { lockScroll, unlockScroll } from "@/lib/scroll-lock"
 
 const GLIDE = [0.16, 1, 0.3, 1] as const
-const DURATION = 2000
+const DURATION = 1900
+const COLORS = ["#c5b0f4", "#dceeb1", "#f3c9b6", "#c8e6cd", "#efd4d4"]
 
 /**
- * Runs once per session. A black screen, the wordmark opening up letter by
- * letter, one hairline filling underneath — then the curtain lifts. The count
- * is wall-clock driven, so a throttled tab slows the frames but never stalls
+ * Runs once per session. Five pastel squares pop in one after another under
+ * the name while a count runs to 100, then the sheet lifts away. The count is
+ * wall-clock driven, so a throttled tab slows the frames but never stalls
  * the wait.
  */
 export function Preloader() {
@@ -38,7 +39,7 @@ export function Preloader() {
             window.setTimeout(() => {
                 setDone(true)
                 unlockScroll()
-            }, 500)
+            }, 450)
         }
 
         const tick = (now: number) => {
@@ -66,24 +67,35 @@ export function Preloader() {
         <AnimatePresence>
             {!done && (
                 <motion.div
-                    className="fixed inset-0 z-[200] flex flex-col items-center justify-center bg-bg px-6"
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 1, ease: GLIDE }}
+                    className="fixed inset-0 z-[200] flex flex-col items-center justify-center bg-white px-6"
+                    exit={{ y: "-100%" }}
+                    transition={{ duration: 0.9, ease: GLIDE }}
                 >
-                    <motion.span
-                        className="font-display text-lg uppercase text-fg md:text-2xl"
-                        initial={{ letterSpacing: "0.7em", opacity: 0 }}
-                        animate={{ letterSpacing: "0.43em", opacity: 1 }}
-                        transition={{ duration: 2.2, ease: GLIDE }}
-                    >
-                        {profile.name}
-                    </motion.span>
-
-                    <div className="mt-10 h-px w-48 overflow-hidden bg-fg/15 md:w-64">
-                        <div className="h-full bg-fg" style={{ width: `${count}%` }} />
+                    <div className="flex gap-3" aria-hidden="true">
+                        {COLORS.map((c, i) => (
+                            <motion.span
+                                key={c}
+                                className="h-9 w-9 rounded-[8px] md:h-12 md:w-12 md:rounded-[12px]"
+                                style={{ backgroundColor: c }}
+                                initial={{ scale: 0, rotate: -20 }}
+                                animate={{ scale: 1, rotate: 0 }}
+                                transition={{ duration: 0.7, delay: 0.1 + i * 0.16, ease: GLIDE }}
+                            />
+                        ))}
                     </div>
 
-                    <span className="eyebrow mt-5 tabular-nums">{String(count).padStart(3, "0")}</span>
+                    <motion.p
+                        className="mt-10 text-[clamp(1.75rem,4vw,3rem)] font-[340] leading-none tracking-[-0.02em] text-black"
+                        initial={{ opacity: 0, y: 14 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.9, delay: 0.2, ease: GLIDE }}
+                    >
+                        {profile.name}
+                    </motion.p>
+
+                    <p className="mt-4 font-mono text-xs tabular-nums tracking-[0.05em] text-black">
+                        {String(count).padStart(3, "0")}
+                    </p>
                 </motion.div>
             )}
         </AnimatePresence>

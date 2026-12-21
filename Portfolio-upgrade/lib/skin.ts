@@ -6,14 +6,14 @@ import { useSyncExternalStore } from "react"
  * reload. Components that need a different *structure* (not just different
  * paint) read it with useSkin().
  */
-export type Skin = "bugatti" | "apple"
+export type Skin = "figma" | "apple"
 
 export const SKIN_KEY = "skin"
 
 const listeners = new Set<() => void>()
 
 function read(): Skin {
-    return document.documentElement.dataset.theme === "apple" ? "apple" : "bugatti"
+    return document.documentElement.dataset.theme === "apple" ? "apple" : "figma"
 }
 
 function subscribe(cb: () => void) {
@@ -23,10 +23,10 @@ function subscribe(cb: () => void) {
     }
 }
 
-/** The server always renders the Bugatti look; the client corrects after
+/** The server always renders the default look; the client corrects after
  *  hydration if a different one was stored. */
 export function useSkin(): Skin {
-    return useSyncExternalStore(subscribe, read, () => "bugatti")
+    return useSyncExternalStore(subscribe, read, () => "figma")
 }
 
 export function applySkin(next: Skin) {

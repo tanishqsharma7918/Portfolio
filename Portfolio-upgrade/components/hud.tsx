@@ -4,19 +4,18 @@ import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion"
 import { useEffect, useState } from "react"
 
 const CHAPTERS = [
-    { id: "home", label: "Launch" },
-    { id: "about", label: "Profile" },
-    { id: "work", label: "Missions" },
-    { id: "experience", label: "Flight log" },
-    { id: "skills", label: "Payload" },
-    { id: "praise", label: "Reports" },
-    { id: "contact", label: "Comms" },
+    { id: "home", label: "Home" },
+    { id: "about", label: "About" },
+    { id: "work", label: "Work" },
+    { id: "experience", label: "Experience" },
+    { id: "skills", label: "Skills" },
+    { id: "praise", label: "Praise" },
+    { id: "contact", label: "Contact" },
 ]
 
 /**
- * The one piece of mission control left: a hairline across the top that
- * fills with progress, and a quiet chapter index in the corner once the page
- * has left the hero. Plain monospace, no panel, no readouts.
+ * A hairline across the top that fills with progress, and a quiet chapter
+ * index in the corner once the page has left the hero.
  */
 export function Hud() {
     const { scrollYProgress } = useScroll()
