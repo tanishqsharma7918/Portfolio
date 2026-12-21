@@ -23,10 +23,10 @@ export function Footer() {
                 <div className="flex w-max animate-marquee-slow items-center">
                     {Array.from({ length: 8 }, (_, i) => (
                         <span key={i} className="flex items-center">
-                            <span className="select-none whitespace-nowrap text-[clamp(2.25rem,7vw,5.5rem)] font-medium leading-none tracking-tight text-fg/[0.06]">
+                            <span className="text-outline select-none whitespace-nowrap font-display text-[clamp(3rem,9vw,8rem)] font-bold uppercase leading-none opacity-[0.12]">
                                 {profile.name}
                             </span>
-                            <span className="mx-8 h-1.5 w-1.5 shrink-0 rounded-full bg-fg/[0.06] md:mx-12" />
+                            <span className="mx-8 h-2 w-2 shrink-0 rotate-45 border border-fg/30 md:mx-12" />
                         </span>
                     ))}
                 </div>
@@ -40,7 +40,7 @@ export function Footer() {
                         <Link
                             key={link.name}
                             href={link.href}
-                            className="link-underline inline-flex min-h-[44px] items-center text-sm text-muted transition-colors hover:text-fg"
+                            className="link-underline inline-flex min-h-[44px] items-center font-display text-[0.8125rem] font-medium uppercase tracking-[0.22em] text-muted transition-colors hover:text-fg"
                         >
                             {link.name}
                         </Link>
@@ -61,7 +61,7 @@ export function Footer() {
                                 href={item.href}
                                 target={item.href.startsWith("mailto") ? undefined : "_blank"}
                                 rel="noreferrer noopener"
-                                className="link-underline inline-flex min-h-[44px] items-center text-sm text-muted transition-colors hover:text-fg"
+                                className="link-underline inline-flex min-h-[44px] items-center font-display text-[0.8125rem] font-medium uppercase tracking-[0.22em] text-muted transition-colors hover:text-fg"
                             >
                                 {item.label}
                             </a>
@@ -71,10 +71,10 @@ export function Footer() {
 
                 <Link
                     href="#home"
-                    className="group inline-flex min-h-[44px] items-center gap-2.5 rounded-full px-5 py-2 text-sm text-muted ring-1 ring-inset ring-fg/10 transition-colors hover:bg-fg/5 hover:text-fg"
+                    className="group inline-flex min-h-[44px] items-center gap-2.5 rounded-full border-2 border-fg/30 px-5 py-2 font-display text-[0.8125rem] font-semibold uppercase tracking-[0.22em] text-muted transition-colors hover:border-fg hover:bg-fg hover:text-bg"
                 >
                     Back to top
-                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-fg/5 transition-transform duration-500 ease-glide group-hover:-translate-y-1">
+                    <span className="flex h-7 w-7 items-center justify-center transition-transform duration-500 ease-glide group-hover:-translate-y-1">
                         <ArrowUp className="h-3.5 w-3.5" />
                     </span>
                 </Link>

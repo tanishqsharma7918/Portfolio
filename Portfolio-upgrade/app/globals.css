@@ -3,100 +3,104 @@
 @tailwind utilities;
 
 /* ------------------------------------------------------------------ */
-/*  Design tokens                                                      */
+/*  Design tokens — mission control                                    */
+/*                                                                      */
+/*  The ground is true black (or true white), the ink is the opposite,  */
+/*  and the only colour is the glow on a planet's edge. Four tones:     */
+/*  Void (default), Mars, Daylight and Frost. Each moves the ground,    */
+/*  the ink, the horizon and the galaxy together.                       */
 /* ------------------------------------------------------------------ */
 @layer base {
+  /* Daylight — white canvas, black ink */
   :root {
-    /* Light — warm paper, a touch softer than before so the white panels
-       still separate from the ground without glare. */
-    --bg: 243 241 236;
-    --surface: 253 252 250;
-    --fg: 24 24 30;
-    --muted: 108 108 122;
-    --line: 24 24 30;
-    --line-alpha: 0.1;
-    --accent: 109 40 217;
-    --gold: 168 129 60;
+    --bg: 255 255 255;
+    --surface: 244 244 250;
+    --fg: 0 0 0;
+    --muted: 88 88 98;
+    --line: 0 0 0;
+    --line-alpha: 0.14;
+    --accent: 0 0 0;
+    --gold: 70 100 160;
+
+    --horizon: 94 143 214;
+    --horizon-o: 0.5;
 
     /* Galaxy */
-    --star: 20 20 32;
-    --nebula-a: 124 58 237;
-    --nebula-b: 14 165 233;
-    --nebula-strength: 0.105;
-    --vignette-mid: 0.12;
-    --vignette-edge: 0.38;
+    --star: 10 10 22;
+    --nebula-a: 61 110 190;
+    --nebula-b: 130 150 190;
+    --nebula-strength: 0.08;
+    --vignette-mid: 0.1;
+    --vignette-edge: 0.3;
 
-    --radius: 1rem;
+    --radius: 2px;
     --nav-h: 4.5rem;
   }
 
+  /* Void — the default. Pure black, near-white ink. */
   .dark {
-    /* Dark — night sky, not a void. A pure #060609 ground makes white text
-       glare and the whole page feel hard; shifting the black toward indigo
-       and pulling the text a few points off pure white lowers the contrast
-       ratio into a range that stays readable but stops fighting the eye. */
-    --bg: 9 11 18;
-    --surface: 18 21 32;
-    --fg: 231 233 241;
-    --muted: 148 152 170;
-    --line: 190 200 235;
-    --line-alpha: 0.11;
-    --accent: 167 139 250;
-    --gold: 228 207 168;
+    --bg: 0 0 0;
+    --surface: 10 10 14;
+    --fg: 246 246 250;
+    --muted: 158 160 172;
+    --line: 255 255 255;
+    --line-alpha: 0.16;
+    --accent: 240 240 250;
+    --gold: 150 180 230;
+
+    --horizon: 94 143 214;
+    --horizon-o: 1;
 
     --star: 255 255 255;
-    --nebula-a: 139 92 246;
-    --nebula-b: 34 211 238;
-    --nebula-strength: 0.17;
-    --vignette-mid: 0.3;
-    --vignette-edge: 0.66;
+    --nebula-a: 61 120 208;
+    --nebula-b: 120 140 190;
+    --nebula-strength: 0.14;
+    --vignette-mid: 0.4;
+    --vignette-edge: 0.82;
   }
 
-  /* ---------------------------------------------------------------- */
-  /*  Theme tones — two dark grounds, two light.                       */
-  /*                                                                    */
-  /*  :root is Paper and .dark is Obsidian, so those two need no block  */
-  /*  of their own; only the alternates are declared here. Each moves   */
-  /*  the ground, the text and the galaxy together rather than swapping */
-  /*  an accent over an unchanged background.                          */
-  /* ---------------------------------------------------------------- */
-
-  /* Umber — warm near-black, amber accent */
+  /* Mars — black with rust. */
   .dark[data-accent="umber"] {
-    --bg: 18 15 12;
-    --surface: 32 27 22;
-    --fg: 241 235 226;
-    --muted: 166 154 138;
-    --line: 235 220 200;
-    --line-alpha: 0.11;
-    --accent: 240 168 104;
-    --gold: 236 214 176;
+    --bg: 6 3 2;
+    --surface: 20 12 9;
+    --fg: 250 240 234;
+    --muted: 176 152 140;
+    --line: 255 225 205;
+    --line-alpha: 0.16;
+    --accent: 226 86 43;
+    --gold: 240 150 100;
 
-    --star: 255 250 242;
-    --nebula-a: 217 119 40;
-    --nebula-b: 150 90 60;
-    --nebula-strength: 0.16;
-    --vignette-mid: 0.28;
-    --vignette-edge: 0.64;
+    --horizon: 226 100 55;
+    --horizon-o: 1;
+
+    --star: 255 244 235;
+    --nebula-a: 226 86 43;
+    --nebula-b: 140 70 50;
+    --nebula-strength: 0.15;
+    --vignette-mid: 0.4;
+    --vignette-edge: 0.8;
   }
 
-  /* Porcelain — cool blue-white, deep azure accent */
+  /* Frost — the cool-grey band, deep ink. */
   :root[data-accent="porcelain"] {
-    --bg: 238 241 245;
-    --surface: 252 253 255;
-    --fg: 20 26 34;
-    --muted: 100 112 128;
-    --line: 20 26 34;
-    --line-alpha: 0.11;
-    --accent: 29 110 168;
-    --gold: 120 132 148;
+    --bg: 240 240 250;
+    --surface: 255 255 255;
+    --fg: 10 10 22;
+    --muted: 90 92 110;
+    --line: 10 10 22;
+    --line-alpha: 0.14;
+    --accent: 10 10 22;
+    --gold: 60 100 170;
 
-    --star: 22 30 42;
-    --nebula-a: 56 130 200;
-    --nebula-b: 90 160 210;
-    --nebula-strength: 0.1;
-    --vignette-mid: 0.12;
-    --vignette-edge: 0.36;
+    --horizon: 94 143 214;
+    --horizon-o: 0.55;
+
+    --star: 14 20 40;
+    --nebula-a: 70 120 200;
+    --nebula-b: 140 160 210;
+    --nebula-strength: 0.09;
+    --vignette-mid: 0.1;
+    --vignette-edge: 0.3;
   }
 
   * {
@@ -170,103 +174,88 @@
   }
 
   .glass {
-    background: rgb(var(--surface) / 0.55);
-    backdrop-filter: blur(20px) saturate(160%);
-    -webkit-backdrop-filter: blur(20px) saturate(160%);
-    border: 1px solid rgb(var(--line) / calc(var(--line-alpha) * 1.4));
+    background: rgb(var(--bg) / 0.5);
+    backdrop-filter: blur(10px) saturate(140%);
+    -webkit-backdrop-filter: blur(10px) saturate(140%);
+    border: 1px solid rgb(var(--line) / calc(var(--line-alpha) * 1.2));
   }
 
   .glass-strong {
-    background: rgb(var(--surface) / 0.78);
-    backdrop-filter: blur(28px) saturate(180%);
-    -webkit-backdrop-filter: blur(28px) saturate(180%);
-    border: 1px solid rgb(var(--line) / calc(var(--line-alpha) * 1.8));
+    background: rgb(var(--bg) / 0.78);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    border: 1px solid rgb(var(--line) / calc(var(--line-alpha) * 1.6));
   }
 
-  /* Card with a soft top sheen — reads as polished glass, not a flat box */
+  /* Flat, hairline-framed surface with one bright edge on top — a console
+     panel rather than a floating card. */
   .panel {
     @apply glass relative overflow-hidden rounded-3xl;
   }
   .panel::before {
     content: "";
     position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: linear-gradient(
-      160deg,
-      rgb(var(--fg) / 0.07) 0%,
-      transparent 42%
-    );
-  }
-
-  .eyebrow {
-    @apply font-mono text-eyebrow uppercase text-muted;
-  }
-
-  .hairline {
+    left: 0;
+    right: 0;
+    top: 0;
     height: 1px;
+    pointer-events: none;
     background: linear-gradient(
       90deg,
       transparent,
-      rgb(var(--line) / calc(var(--line-alpha) * 3)) 18%,
-      rgb(var(--line) / calc(var(--line-alpha) * 3)) 82%,
+      rgb(var(--fg) / 0.5) 50%,
       transparent
     );
   }
 
+  .eyebrow {
+    font-family: var(--font-display), var(--font-sans), sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: rgb(var(--muted));
+  }
+
+  .hairline {
+    height: 1px;
+    background: rgb(var(--line) / calc(var(--line-alpha) * 1.6));
+  }
+
+  /* The hero name. Capitals in the display face, tight leading, no fill
+     effects — the scale and the reveal are the whole performance. */
   .wordmark {
     display: block;
     white-space: nowrap;
     font-family: var(--font-display), var(--font-sans), sans-serif;
-    /* opsz is what earns this face its place — the display cut tightens
-       the joins and flares the terminals instead of just scaling up. */
-    font-variation-settings: "opsz" 96;
-    font-weight: 600;
-    font-size: clamp(2.05rem, 8.2vw, 6.1rem);
-    line-height: 1;
-    letter-spacing: -0.038em;
-    background-image: linear-gradient(
-      100deg,
-      rgb(var(--fg)) 0%,
-      rgb(var(--fg)) 36%,
-      rgb(var(--gold)) 47%,
-      rgb(var(--fg)) 58%,
-      rgb(var(--fg)) 100%
-    );
-    background-size: 260% 100%;
-    background-position: 130% 0;
-    -webkit-background-clip: text;
-    background-clip: text;
+    font-weight: 700;
+    font-size: clamp(4.25rem, 19vw, 17rem);
+    line-height: 0.82;
+    letter-spacing: 0.004em;
+    text-transform: uppercase;
+  }
+
+  .text-outline {
     color: transparent;
-    animation: sheen 9s cubic-bezier(0.4, 0, 0.2, 1) 1.4s infinite;
+    -webkit-text-stroke: 1.5px rgb(var(--fg) / 0.9);
   }
 
-  @keyframes sheen {
-    0%,
-    12% {
-      background-position: 130% 0;
-    }
-    46%,
-    100% {
-      background-position: -30% 0;
-    }
-  }
-
-  /* A studio backdrop shot at full brightness glares against a near-black
-     page. Pulled down and very slightly desaturated, it sits in the palette
-     without touching the skin tones. */
   .portrait {
     transition: filter 0.4s ease;
   }
   .dark .portrait {
-    filter: brightness(0.9) contrast(1.05) saturate(0.94);
+    filter: grayscale(0.15) brightness(0.92) contrast(1.06);
   }
 
-  /* Serif italic accent used for the "luxury" beats in headings */
+  /* Small-caps sub-label that used to be a serif italic */
   .accent-serif {
-    @apply font-serif italic;
-    color: rgb(var(--gold));
-    letter-spacing: -0.01em;
+    font-family: var(--font-display), var(--font-sans), sans-serif;
+    font-style: normal;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: rgb(var(--muted));
   }
 
   .link-underline {
@@ -368,4 +357,51 @@
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Headings — capitals in the display face. Unlayered on purpose, so   */
+/*  these win over utilities like font-medium without !important.       */
+/* ------------------------------------------------------------------ */
+.text-display,
+.text-headline {
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.text-title {
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+@keyframes cue {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  50% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  51% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+.animate-cue {
+  animation: cue 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.2;
+  }
+}
+.animate-blink {
+  animation: blink 1.4s steps(1, end) infinite;
 }

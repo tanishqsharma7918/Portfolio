@@ -1,10 +1,5 @@
 import type { Metadata, Viewport } from "next"
-import {
-    Bricolage_Grotesque,
-    Inter,
-    Instrument_Serif,
-    JetBrains_Mono,
-} from "next/font/google"
+import { Barlow_Condensed, Inter, JetBrains_Mono } from "next/font/google"
 import "./globals.css"
 
 import { MotionProvider } from "@/components/motion-provider"
@@ -14,6 +9,7 @@ import { Cursor } from "@/components/cursor"
 import { Grain } from "@/components/grain"
 import { Preloader } from "@/components/preloader"
 import { Galaxy } from "@/components/galaxy"
+import { Hud } from "@/components/hud"
 import { profile } from "@/lib/content"
 
 const sans = Inter({
@@ -22,20 +18,12 @@ const sans = Inter({
     display: "swap",
 })
 
-// Display face for the wordmark. Bricolage carries a real optical-size
-// axis, so at 100+ it tightens and sharpens rather than just scaling up.
-const display = Bricolage_Grotesque({
+// Display face. A condensed grotesque set in capitals is the closest freely
+// licensed relative of the D-DIN cut the mission-control look is built on.
+const display = Barlow_Condensed({
     subsets: ["latin"],
-    axes: ["opsz"],
+    weight: ["500", "600", "700"],
     variable: "--font-display",
-    display: "swap",
-})
-
-const serif = Instrument_Serif({
-    subsets: ["latin"],
-    weight: "400",
-    style: ["normal", "italic"],
-    variable: "--font-serif",
     display: "swap",
 })
 
@@ -81,8 +69,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
     themeColor: [
-        { media: "(prefers-color-scheme: light)", color: "#f3f1ec" },
-        { media: "(prefers-color-scheme: dark)", color: "#090b12" },
+        { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+        { media: "(prefers-color-scheme: dark)", color: "#000000" },
     ],
     width: "device-width",
     initialScale: 1,
@@ -103,7 +91,7 @@ export default function RootLayout({
                 />
             </head>
             <body
-                className={`${sans.variable} ${display.variable} ${serif.variable} ${mono.variable} font-sans antialiased`}
+                className={`${sans.variable} ${display.variable} ${mono.variable} font-sans antialiased`}
             >
                 <ThemeProvider
                     attribute="class"
@@ -124,6 +112,7 @@ export default function RootLayout({
                         <Galaxy />
                         <Grain />
                         <Cursor />
+                        <Hud />
 
                         {children}
                     </MotionProvider>

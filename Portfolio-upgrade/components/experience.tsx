@@ -37,6 +37,7 @@ export function Experience() {
             <div className="shell">
                 <SectionHeading
                     eyebrow="Experience"
+                    index="04"
                     lines={["Where the work", "actually happened"]}
                     lead="Four roles, most recent first. Open any one for what the work actually involved."
                 />
@@ -136,10 +137,10 @@ function Row({
                         <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
                             <h3 className="text-title font-medium">{job.role}</h3>
                             {job.current ? (
-                                <span className="flex items-center gap-1.5 font-mono text-eyebrow uppercase text-accent">
+                                <span className="eyebrow flex items-center gap-2 !text-emerald-400">
                                     <span className="relative flex h-1.5 w-1.5">
-                                        <span className="absolute inset-0 rounded-full bg-accent" />
-                                        <span className="absolute inset-0 animate-pulse-ring rounded-full bg-accent" />
+                                        <span className="absolute inset-0 rounded-full bg-emerald-400" />
+                                        <span className="absolute inset-0 animate-pulse-ring rounded-full bg-emerald-400" />
                                     </span>
                                     Current
                                 </span>
@@ -147,7 +148,7 @@ function Row({
                         </div>
 
                         <p className="mt-2 text-sm md:text-base">
-                            <span className="text-accent">{job.company}</span>
+                            <span className="font-display font-semibold uppercase tracking-[0.12em] text-fg">{job.company}</span>
                             <span className="text-muted"> — {job.location}</span>
                         </p>
 
@@ -156,7 +157,7 @@ function Row({
                             {job.tags.map((tag) => (
                                 <span
                                     key={tag}
-                                    className="rounded-full border border-fg/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-muted transition-colors group-hover:border-accent/30"
+                                    className="border border-fg/20 px-2.5 py-1 font-display text-xs font-medium uppercase tracking-[0.18em] text-muted transition-colors group-hover:border-fg/50"
                                 >
                                     {tag}
                                 </span>
@@ -165,12 +166,12 @@ function Row({
                     </div>
 
                     <div className="flex shrink-0 flex-col items-end gap-4">
-                        <span className="whitespace-nowrap font-mono text-eyebrow text-muted">
+                        <span className="eyebrow whitespace-nowrap">
                             {job.period}
                         </span>
                         <span
-                            className={`flex h-9 w-9 items-center justify-center rounded-full ring-1 ring-inset ring-fg/15 transition-all duration-500 ease-glide group-hover:ring-accent/50 ${
-                                isOpen ? "rotate-45 bg-accent/10" : ""
+                            className={`flex h-9 w-9 items-center justify-center rounded-full border-2 border-fg/30 transition-all duration-500 ease-glide group-hover:border-fg ${
+                                isOpen ? "rotate-45 bg-fg text-bg" : ""
                             }`}
                         >
                             <Plus className="h-4 w-4" />

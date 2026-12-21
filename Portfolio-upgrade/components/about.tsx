@@ -10,6 +10,7 @@ export function About() {
         <section id="about" className="shell scroll-mt-24 py-24 md:py-36">
             <SectionHeading
                 eyebrow="About"
+                index="02"
                 lines={["Analytics with", "an engineer's hands"]}
             />
 

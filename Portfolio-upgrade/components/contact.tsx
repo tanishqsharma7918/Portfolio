@@ -14,19 +14,17 @@ export function Contact() {
         <section id="contact" className="shell scroll-mt-24 py-24 md:py-36">
             <div className="flex flex-col items-center text-center">
                 <Reveal>
-                    <div className="mb-8 flex items-center gap-3">
-                        <span className="h-px w-8 bg-accent/50" />
+                    <div className="mb-8 flex items-center gap-4">
+                        <span className="eyebrow !text-fg">07</span>
+                        <span className="h-px w-10 bg-fg/30" />
                         <span className="eyebrow">Contact</span>
                     </div>
                 </Reveal>
 
-                <MaskLines
-                    lines={["Let's build something"]}
-                    className="text-display font-medium"
-                />
+                <MaskLines lines={["Let's build something"]} className="text-display" />
                 <MaskLines
                     lines={["worth measuring"]}
-                    className="accent-serif mt-1 text-display md:mt-2"
+                    className="text-outline text-display mt-1 md:mt-2"
                     delay={0.08}
                 />
 
@@ -42,10 +40,10 @@ export function Contact() {
                         <a
                             href={`mailto:${profile.email}`}
                             data-cursor-label="Email"
-                            className="group/mail relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-fg px-8 py-5 text-base font-medium text-bg md:px-11 md:py-6 md:text-lg"
+                            className="group/mail relative inline-flex items-center gap-3 overflow-hidden rounded-full border-2 border-fg px-8 py-5 font-display text-base font-semibold uppercase tracking-[0.2em] text-fg md:px-11 md:py-6 md:text-lg"
                         >
-                            <span className="absolute inset-0 translate-y-full bg-accent transition-transform duration-700 ease-glide group-hover/mail:translate-y-0" />
-                            <span className="relative z-10 flex items-center gap-3 transition-colors duration-500 group-hover/mail:text-white">
+                            <span className="absolute inset-0 translate-y-full bg-fg transition-transform duration-700 ease-glide group-hover/mail:translate-y-0" />
+                            <span className="relative z-10 flex items-center gap-3 transition-colors duration-500 group-hover/mail:text-bg">
                                 {profile.email}
                                 <ArrowUpRight className="h-5 w-5 transition-transform duration-500 ease-glide group-hover/mail:translate-x-1 group-hover/mail:-translate-y-1" />
                             </span>
@@ -116,7 +114,7 @@ function CopyEmail() {
     return (
         <button
             onClick={copy}
-            className="mt-4 inline-flex min-h-[44px] items-center gap-2 font-mono text-eyebrow uppercase text-muted transition-colors hover:text-fg"
+            className="eyebrow mt-4 inline-flex min-h-[44px] items-center gap-2 transition-colors hover:text-fg"
         >
             {copied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
             {copied ? "Copied" : "Copy address"}
@@ -153,8 +151,8 @@ function ContactForm() {
     }
 
     const field =
-        "w-full rounded-2xl border border-fg/10 bg-fg/[0.02] px-4 py-3.5 text-sm text-fg placeholder:text-muted/70 " +
-        "transition-colors duration-300 focus:border-accent/50 focus:outline-none focus:ring-0"
+        "w-full border border-fg/20 bg-transparent px-4 py-3.5 text-sm text-fg placeholder:text-muted/70 " +
+        "transition-colors duration-300 focus:border-fg focus:outline-none focus:ring-0"
 
     return (
         <form onSubmit={onSubmit} className="panel flex flex-col gap-5 p-6 md:p-9">
@@ -206,10 +204,10 @@ function ContactForm() {
 
                 <button
                     type="submit"
-                    className="group/send relative mt-1 inline-flex items-center justify-center gap-2 overflow-hidden rounded-full bg-fg px-7 py-4 text-sm font-medium text-bg"
+                    className="group/send relative mt-1 inline-flex items-center justify-center gap-2 overflow-hidden rounded-full border-2 border-fg px-7 py-4 font-display text-[0.8125rem] font-semibold uppercase tracking-[0.22em] text-fg"
                 >
-                    <span className="absolute inset-0 translate-y-full bg-accent transition-transform duration-700 ease-glide group-hover/send:translate-y-0" />
-                    <span className="relative z-10 flex items-center gap-2 transition-colors duration-500 group-hover/send:text-white">
+                    <span className="absolute inset-0 translate-y-full bg-fg transition-transform duration-700 ease-glide group-hover/send:translate-y-0" />
+                    <span className="relative z-10 flex items-center gap-2 transition-colors duration-500 group-hover/send:text-bg">
                         Compose message
                         <ArrowUpRight className="h-4 w-4" />
                     </span>

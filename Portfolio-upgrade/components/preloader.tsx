@@ -36,7 +36,7 @@ export function Preloader() {
         let settled = false
 
         const rotate = window.setInterval(
-            () => setPhase((p) => (p + 1) % loader.disciplines.length),
+            () => setPhase((p) => Math.min(p + 1, loader.disciplines.length - 1)),
             DURATION / (loader.disciplines.length + 0.5)
         )
 
@@ -85,7 +85,7 @@ export function Preloader() {
                     transition={{ duration: 1.1, ease: GLIDE }}
                 >
                     <div className="flex items-start justify-between">
-                        <span className="eyebrow">{profile.role}</span>
+                        <span className="eyebrow !text-fg">{profile.role}</span>
                         <span className="eyebrow">{profile.shortLocation}</span>
                     </div>
 
@@ -93,11 +93,7 @@ export function Preloader() {
                         {loader.lines.map((line, i) => (
                             <span key={line} className="line-clip">
                                 <motion.span
-                                    className={
-                                        i === 0
-                                            ? "block text-display font-medium"
-                                            : "accent-serif block text-display"
-                                    }
+                                    className={`block text-display ${i === 1 ? "text-outline" : ""}`}
                                     initial={{ y: "110%" }}
                                     animate={{ y: "0%" }}
                                     transition={{ duration: 1.1, ease: GLIDE, delay: 0.1 + i * 0.1 }}
@@ -108,32 +104,35 @@ export function Preloader() {
                         ))}
                     </div>
 
-                    <div className="flex flex-col gap-5">
-                        {/* Disciplines cycle while the bar fills, so the wait
-                            carries information instead of just elapsing. */}
-                        <div className="relative h-5 overflow-hidden">
-                            <AnimatePresence mode="wait">
-                                <motion.span
-                                    key={phase}
-                                    initial={{ y: "110%", opacity: 0 }}
-                                    animate={{ y: "0%", opacity: 1 }}
-                                    exit={{ y: "-110%", opacity: 0 }}
-                                    transition={{ duration: 0.5, ease: GLIDE }}
-                                    className="absolute inset-0 font-mono text-eyebrow uppercase text-muted"
+                    <div className="flex flex-col gap-8">
+                        {/* Pre-launch poll: each discipline reports in as the
+                            count climbs, the way a flight director goes round
+                            the room. The wait carries information. */}
+                        <ul className="flex flex-col gap-2.5">
+                            {loader.disciplines.map((d, i) => (
+                                <motion.li
+                                    key={d}
+                                    initial={{ opacity: 0.25 }}
+                                    animate={{ opacity: i <= phase ? 1 : 0.25 }}
+                                    transition={{ duration: 0.4 }}
+                                    className="flex items-center justify-between gap-6 border-b border-fg/15 pb-2.5 font-display text-sm font-medium uppercase tracking-[0.22em] md:max-w-md"
                                 >
-                                    {loader.disciplines[phase]}
-                                </motion.span>
-                            </AnimatePresence>
-                        </div>
+                                    <span>{d}</span>
+                                    <span className={i <= phase ? "text-emerald-400" : "text-muted"}>
+                                        {i <= phase ? "Go" : "···"}
+                                    </span>
+                                </motion.li>
+                            ))}
+                        </ul>
 
                         <div className="flex items-end justify-between">
-                            <div className="h-px w-full max-w-md overflow-hidden bg-fg/10">
+                            <div className="h-px w-full max-w-md overflow-hidden bg-fg/15">
                                 <motion.div
-                                    className="h-full bg-accent"
+                                    className="h-full bg-fg"
                                     style={{ width: `${count}%` }}
                                 />
                             </div>
-                            <span className="ml-6 font-mono text-3xl tabular-nums md:text-5xl">
+                            <span className="ml-6 font-display text-5xl font-bold tabular-nums md:text-7xl">
                                 {String(count).padStart(3, "0")}
                             </span>
                         </div>

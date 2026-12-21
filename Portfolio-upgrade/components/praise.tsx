@@ -19,6 +19,7 @@ export function Praise() {
         <section id="praise" className="shell scroll-mt-24 py-24 md:py-32">
             <SectionHeading
                 eyebrow="What people say"
+                index="06"
                 lines={["Words from people", "I worked alongside"]}
             />
 
@@ -53,7 +54,7 @@ function Card({ testimonial }: { testimonial: (typeof testimonials)[number] }) {
             <div className="relative flex flex-1 flex-col">
                 <span
                     aria-hidden="true"
-                    className="font-serif text-[3.5rem] leading-[0.6] text-fg/15"
+                    className="font-display text-[4.5rem] font-bold leading-[0.6] text-fg/15"
                 >
                     &ldquo;
                 </span>
@@ -105,7 +106,7 @@ function Card({ testimonial }: { testimonial: (typeof testimonials)[number] }) {
                         {testimonial.initials}
                     </span>
                     <div className="min-w-0">
-                        <div className="text-sm font-medium">{testimonial.name}</div>
+                        <div className="font-display text-lg font-semibold uppercase tracking-[0.1em]">{testimonial.name}</div>
                         <div className="text-pretty text-xs leading-relaxed text-muted">
                             {testimonial.role}
                         </div>

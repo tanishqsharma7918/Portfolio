@@ -25,20 +25,21 @@ const config = {
             fontFamily: {
                 sans: ["var(--font-sans)", "system-ui", "sans-serif"],
                 display: ["var(--font-display)", "var(--font-sans)", "sans-serif"],
-                serif: ["var(--font-serif)", "Georgia", "serif"],
                 mono: ["var(--font-mono)", "ui-monospace", "monospace"],
             },
             fontSize: {
-                "display": ["clamp(2.75rem, 9vw, 9rem)", { lineHeight: "0.92", letterSpacing: "-0.04em" }],
-                "headline": ["clamp(2rem, 5.2vw, 4.25rem)", { lineHeight: "1.02", letterSpacing: "-0.03em" }],
-                "title": ["clamp(1.35rem, 2.4vw, 2rem)", { lineHeight: "1.15", letterSpacing: "-0.02em" }],
-                "eyebrow": ["0.6875rem", { lineHeight: "1", letterSpacing: "0.22em" }],
+                "display": ["clamp(3.25rem, 11vw, 10.5rem)", { lineHeight: "0.86", letterSpacing: "0.005em" }],
+                "headline": ["clamp(2.6rem, 7vw, 6rem)", { lineHeight: "0.9", letterSpacing: "0.005em" }],
+                "title": ["clamp(1.5rem, 2.6vw, 2.25rem)", { lineHeight: "1", letterSpacing: "0.02em" }],
+                "eyebrow": ["0.75rem", { lineHeight: "1", letterSpacing: "0.26em" }],
             },
+            // Mission-control geometry: square-cornered surfaces, with pills
+            // reserved for the ghost buttons.
             borderRadius: {
-                xl: "1rem",
-                "2xl": "1.5rem",
-                "3xl": "2rem",
-                "4xl": "2.75rem",
+                xl: "2px",
+                "2xl": "2px",
+                "3xl": "2px",
+                "4xl": "2px",
             },
             transitionTimingFunction: {
                 glide: "cubic-bezier(0.16, 1, 0.3, 1)",

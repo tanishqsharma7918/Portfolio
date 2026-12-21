@@ -19,6 +19,7 @@ export function Skills() {
         <section id="skills" className="shell scroll-mt-24 py-24 md:py-32">
             <SectionHeading
                 eyebrow="Capabilities"
+                index="05"
                 lines={["The toolkit,", "and how deep it goes"]}
                 lead="What I reach for daily, and what each of these actually buys in production."
             />
@@ -38,12 +39,12 @@ export function Skills() {
                             <Reveal key={skill.name} delay={i * 0.06}>
                                 <div className="group">
                                     <div className="flex items-baseline justify-between gap-6">
-                                        <h3 className="text-[0.98rem] font-medium">{skill.name}</h3>
+                                        <h3 className="font-display text-xl font-semibold uppercase tracking-[0.1em]">{skill.name}</h3>
                                         <span
-                                            className={`shrink-0 rounded-full px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] ${
+                                            className={`shrink-0 border px-2.5 py-1 font-display text-xs font-medium uppercase tracking-[0.18em] ${
                                                 skill.level === "Daily"
-                                                    ? "bg-accent/12 text-accent"
-                                                    : "bg-fg/[0.06] text-muted"
+                                                    ? "border-fg text-fg"
+                                                    : "border-fg/20 text-muted"
                                             }`}
                                         >
                                             {skill.level}
@@ -75,7 +76,7 @@ export function Skills() {
                     {skillGroups.map((group, i) => (
                         <Reveal key={group.title} delay={i * 0.07}>
                             <div className="panel p-6 transition-colors duration-500 hover:border-accent/25">
-                                <h3 className="text-[0.98rem] font-medium">{group.title}</h3>
+                                <h3 className="font-display text-xl font-semibold uppercase tracking-[0.1em]">{group.title}</h3>
                                 <p className="mt-1.5 text-pretty text-[0.83rem] leading-relaxed text-muted">
                                     {group.blurb}
                                 </p>
@@ -83,7 +84,7 @@ export function Skills() {
                                     {group.items.map((item) => (
                                         <span
                                             key={item}
-                                            className="rounded-full border border-fg/10 bg-fg/[0.03] px-3 py-1.5 text-xs text-muted transition-all duration-500 ease-glide hover:-translate-y-0.5 hover:border-accent/40 hover:text-fg"
+                                            className="border border-fg/20 px-3 py-1.5 font-display text-[0.8125rem] font-medium uppercase tracking-[0.14em] text-muted transition-all duration-500 ease-glide hover:-translate-y-0.5 hover:border-fg hover:text-fg"
                                         >
                                             {item}
                                         </span>
@@ -118,9 +119,9 @@ function Meter({ value, delay }: { value: number; delay: number }) {
                     }}
                     viewport={{ once: true, margin: "-12% 0px" }}
                     transition={{ duration: 0.45, delay: delay + i * 0.022, ease: GLIDE }}
-                    className={`h-2.5 flex-1 rounded-full ${
+                    className={`h-2.5 flex-1 ${
                         i < filled
-                            ? "bg-gradient-to-b from-accent to-accent/60"
+                            ? "bg-fg"
                             : "bg-fg/30"
                     }`}
                 />

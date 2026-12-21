@@ -63,13 +63,13 @@ export function Navbar() {
     return (
         <>
             <motion.header
-                className="fixed inset-x-0 top-0 z-[100] flex justify-center px-4 pt-4 md:pt-6"
+                className="fixed inset-x-0 top-0 z-[100] flex justify-center"
                 animate={{ y: hidden && !open ? -110 : 0 }}
                 transition={{ duration: 0.6, ease: GLIDE }}
             >
                 <motion.nav
-                    className={`flex w-full max-w-[1180px] items-center justify-between rounded-full px-3 py-2.5 transition-all duration-700 ease-glide md:px-4 ${
-                        scrolled ? "glass-strong shadow-[0_18px_60px_-30px_rgb(0_0_0/0.6)]" : "border border-transparent"
+                    className={`flex w-full items-center justify-between px-5 py-3 transition-all duration-700 ease-glide md:px-10 ${
+                        scrolled ? "glass-strong border-x-0 border-t-0" : "border border-transparent"
                     }`}
                 >
                     <Link
@@ -90,12 +90,12 @@ export function Navbar() {
                                 <Link
                                     key={link.name}
                                     href={link.href}
-                                    className="relative rounded-full px-4 py-2 text-sm text-muted transition-colors duration-300 hover:text-fg"
+                                    className="relative px-4 py-2 font-display text-[0.8125rem] font-medium uppercase tracking-[0.22em] text-muted transition-colors duration-300 hover:text-fg"
                                 >
                                     {isActive && (
                                         <motion.span
                                             layoutId="nav-pill"
-                                            className="absolute inset-0 rounded-full bg-fg/[0.07] ring-1 ring-inset ring-fg/10"
+                                            className="absolute inset-x-4 -bottom-0.5 h-px bg-fg"
                                             transition={{ type: "spring", stiffness: 380, damping: 34 }}
                                         />
                                     )}
@@ -115,12 +115,9 @@ export function Navbar() {
                         <Magnetic strength={0.2} className="hidden lg:block">
                             <Link
                                 href="#contact"
-                                className="group/cta relative inline-flex items-center overflow-hidden rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-bg"
+                                className="inline-flex items-center rounded-full border-2 border-fg px-5 py-2 font-display text-xs font-semibold uppercase tracking-[0.22em] text-fg transition-colors duration-500 ease-glide hover:bg-fg hover:text-bg"
                             >
-                                <span className="absolute inset-0 translate-y-full rounded-full bg-accent transition-transform duration-700 ease-glide group-hover/cta:translate-y-0" />
-                                <span className="relative z-10 transition-colors duration-500 group-hover/cta:text-white">
-                                    Let&apos;s talk
-                                </span>
+                                Contact
                             </Link>
                         </Magnetic>
 
@@ -201,7 +198,7 @@ function MobileMenu({
                                             className="flex items-baseline justify-between py-4"
                                         >
                                             <span
-                                                className={`text-[2rem] font-medium tracking-tight transition-colors ${
+                                                className={`font-display text-[3.25rem] font-bold uppercase leading-none tracking-wide transition-colors ${
                                                     activeId === id ? "text-accent" : "text-fg"
                                                 }`}
                                             >
