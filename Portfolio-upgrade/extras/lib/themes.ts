@@ -19,10 +19,10 @@ export type ThemeStop = {
 }
 
 export const themeRing: ThemeStop[] = [
-    { accent: "obsidian", mode: "dark", label: "Obsidian", swatch: "#a78bfa" },
-    { accent: "umber", mode: "dark", label: "Umber", swatch: "#f0a868" },
-    { accent: "paper", mode: "light", label: "Paper", swatch: "#6d28d9" },
-    { accent: "porcelain", mode: "light", label: "Porcelain", swatch: "#1d6ea8" },
+    { accent: "obsidian", mode: "dark", label: "Void", swatch: "#ffffff" },
+    { accent: "umber", mode: "dark", label: "Mars", swatch: "#e2562b" },
+    { accent: "paper", mode: "light", label: "Daylight", swatch: "#000000" },
+    { accent: "porcelain", mode: "light", label: "Frost", swatch: "#5e8fd6" },
 ]
 
 export const DEFAULT_ACCENT: AccentId = "obsidian"

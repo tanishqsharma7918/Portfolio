@@ -2,26 +2,23 @@
 
 import { AnimatePresence, motion } from "framer-motion"
 import { useEffect, useState } from "react"
-import { loader, profile } from "@/lib/content"
+import { profile } from "@/lib/content"
 import { lockScroll, unlockScroll } from "@/lib/scroll-lock"
+import { useSkin } from "@/lib/skin"
 
 const GLIDE = [0.16, 1, 0.3, 1] as const
 const DURATION = 1900
 
 /**
- * Runs once per browser session. The counter is driven by wall-clock time
- * against a decaying curve, so it accelerates then hesitates near 100 — the
- * hesitation is what makes the reveal land instead of merely happening.
- *
- * The copy states the practice rather than announcing the site. A visitor
- * who has just clicked a link already knows whose portfolio this is; the
- * useful thing to tell them in the second before it opens is what kind of
- * work they are about to look at.
+ * Runs once per session: the name in capitals, a count to 100, and a stripe
+ * that fills left to right underneath, then the sheet lifts away. The count is
+ * wall-clock driven, so a throttled tab slows the frames but never stalls
+ * the wait.
  */
 export function Preloader() {
+    const apple = useSkin() === "apple"
     const [done, setDone] = useState(true)
     const [count, setCount] = useState(0)
-    const [phase, setPhase] = useState(0)
 
     useEffect(() => {
         const seen = sessionStorage.getItem("intro-seen")
@@ -35,11 +32,6 @@ export function Preloader() {
         let raf = 0
         let settled = false
 
-        const rotate = window.setInterval(
-            () => setPhase((p) => (p + 1) % loader.disciplines.length),
-            DURATION / (loader.disciplines.length + 0.5)
-        )
-
         const finish = () => {
             if (settled) return
             settled = true
@@ -48,15 +40,12 @@ export function Preloader() {
             window.setTimeout(() => {
                 setDone(true)
                 unlockScroll()
-            }, 400)
+            }, 450)
         }
 
-        // Wall-clock driven, so a throttled rAF (background tab, low-power
-        // mode) can slow the frames but never stall the count.
         const tick = (now: number) => {
             const p = Math.min(1, (now - start) / DURATION)
-            const eased = 1 - Math.pow(1 - p, 2.4)
-            setCount(Math.round(eased * 100))
+            setCount(Math.round((1 - Math.pow(1 - p, 2.4)) * 100))
             if (p >= 1) {
                 finish()
                 return
@@ -65,12 +54,11 @@ export function Preloader() {
         }
         raf = requestAnimationFrame(tick)
 
-        // Belt and braces: nothing keeps the visitor behind a curtain.
+        // Nothing keeps the visitor behind a curtain.
         const bail = window.setTimeout(finish, DURATION + 900)
 
         return () => {
             cancelAnimationFrame(raf)
-            window.clearInterval(rotate)
             window.clearTimeout(bail)
             unlockScroll()
         }
@@ -80,64 +68,56 @@ export function Preloader() {
         <AnimatePresence>
             {!done && (
                 <motion.div
-                    className="fixed inset-0 z-[200] flex flex-col justify-between bg-bg px-6 py-10 md:px-10"
+                    className={`fixed inset-0 z-[200] flex flex-col items-center justify-center px-6 ${
+                        apple ? "bg-white" : "bg-black"
+                    }`}
                     exit={{ y: "-100%" }}
-                    transition={{ duration: 1.1, ease: GLIDE }}
+                    transition={{ duration: 0.9, ease: GLIDE }}
                 >
-                    <div className="flex items-start justify-between">
-                        <span className="eyebrow">{profile.role}</span>
-                        <span className="eyebrow">{profile.shortLocation}</span>
-                    </div>
+                    {apple ? (
+                        <motion.p
+                            className="text-[clamp(2rem,6vw,4rem)] font-semibold leading-none text-[#1d1d1f]"
+                            style={{ letterSpacing: "-0.02em" }}
+                            initial={{ opacity: 0, y: 14 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 1, ease: GLIDE }}
+                        >
+                            {profile.name}
+                        </motion.p>
+                    ) : (
+                        <motion.p
+                            className="font-display text-[clamp(2rem,6vw,4.5rem)] uppercase leading-none tracking-[2px] text-white"
+                            initial={{ opacity: 0, y: 18, letterSpacing: "12px" }}
+                            animate={{ opacity: 1, y: 0, letterSpacing: "2px" }}
+                            transition={{ duration: 1.4, ease: GLIDE }}
+                        >
+                            {profile.name}
+                        </motion.p>
+                    )}
 
-                    <div className="flex flex-col items-start">
-                        {loader.lines.map((line, i) => (
-                            <span key={line} className="line-clip">
-                                <motion.span
-                                    className={
-                                        i === 0
-                                            ? "block text-display font-medium"
-                                            : "accent-serif block text-display"
-                                    }
-                                    initial={{ y: "110%" }}
-                                    animate={{ y: "0%" }}
-                                    transition={{ duration: 1.1, ease: GLIDE, delay: 0.1 + i * 0.1 }}
-                                >
-                                    {line}
-                                </motion.span>
-                            </span>
-                        ))}
-                    </div>
-
-                    <div className="flex flex-col gap-5">
-                        {/* Disciplines cycle while the bar fills, so the wait
-                            carries information instead of just elapsing. */}
-                        <div className="relative h-5 overflow-hidden">
-                            <AnimatePresence mode="wait">
-                                <motion.span
-                                    key={phase}
-                                    initial={{ y: "110%", opacity: 0 }}
-                                    animate={{ y: "0%", opacity: 1 }}
-                                    exit={{ y: "-110%", opacity: 0 }}
-                                    transition={{ duration: 0.5, ease: GLIDE }}
-                                    className="absolute inset-0 font-mono text-eyebrow uppercase text-muted"
-                                >
-                                    {loader.disciplines[phase]}
-                                </motion.span>
-                            </AnimatePresence>
+                    {apple ? (
+                        <div className="mt-8 h-[3px] w-48 overflow-hidden rounded-full bg-[#e8e8ed] md:w-64">
+                            <div
+                                className="h-full origin-left rounded-full bg-[#0071e3]"
+                                style={{ width: "100%", transform: `scaleX(${count / 100})` }}
+                            />
                         </div>
-
-                        <div className="flex items-end justify-between">
-                            <div className="h-px w-full max-w-md overflow-hidden bg-fg/10">
-                                <motion.div
-                                    className="h-full bg-accent"
-                                    style={{ width: `${count}%` }}
-                                />
-                            </div>
-                            <span className="ml-6 font-mono text-3xl tabular-nums md:text-5xl">
-                                {String(count).padStart(3, "0")}
-                            </span>
+                    ) : (
+                        <div className="mt-8 h-1 w-48 overflow-hidden bg-[#262626] md:w-72">
+                            <div
+                                className="m-stripe h-full origin-left"
+                                style={{ width: "100%", transform: `scaleX(${count / 100})` }}
+                            />
                         </div>
-                    </div>
+                    )}
+
+                    <p
+                        className={`mt-4 text-xs tabular-nums ${
+                            apple ? "text-[#6e6e73]" : "m-label text-[#7e7e7e]"
+                        }`}
+                    >
+                        {String(count).padStart(3, "0")}
+                    </p>
                 </motion.div>
             )}
         </AnimatePresence>

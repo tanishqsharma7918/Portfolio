@@ -1,47 +1,33 @@
 import type { Metadata, Viewport } from "next"
-import {
-    Bricolage_Grotesque,
-    Inter,
-    Instrument_Serif,
-    JetBrains_Mono,
-} from "next/font/google"
+import { Inter, Rajdhani } from "next/font/google"
+import localFont from "next/font/local"
 import "./globals.css"
 
 import { MotionProvider } from "@/components/motion-provider"
-import { ThemeProvider } from "@/components/theme-provider"
 import { SmoothScroll } from "@/components/smooth-scroll"
-import { Cursor } from "@/components/cursor"
-import { Grain } from "@/components/grain"
 import { Preloader } from "@/components/preloader"
-import { Galaxy } from "@/components/galaxy"
+import { Hud } from "@/components/hud"
 import { profile } from "@/lib/content"
 
-const sans = Inter({
-    subsets: ["latin"],
-    variable: "--font-sans",
-    display: "swap",
-})
-
-// Display face for the wordmark. Bricolage carries a real optical-size
-// axis, so at 100+ it tightens and sharpens rather than just scaling up.
-const display = Bricolage_Grotesque({
-    subsets: ["latin"],
-    axes: ["opsz"],
+// Fantomen for headlines (capitals only, so it is only ever used for the
+// stamped display voice), Rajdhani for everything you read, in the BMW look.
+// Inter backs the Apple look, which is the default.
+const display = localFont({
+    src: "./fonts/Fantomen.ttf",
     variable: "--font-display",
     display: "swap",
 })
 
-const serif = Instrument_Serif({
+const body = Rajdhani({
     subsets: ["latin"],
-    weight: "400",
-    style: ["normal", "italic"],
-    variable: "--font-serif",
+    weight: ["300", "400", "500", "600", "700"],
+    variable: "--font-body",
     display: "swap",
 })
 
-const mono = JetBrains_Mono({
+const ui = Inter({
     subsets: ["latin"],
-    variable: "--font-mono",
+    variable: "--font-ui",
     display: "swap",
 })
 
@@ -80,10 +66,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-    themeColor: [
-        { media: "(prefers-color-scheme: light)", color: "#f3f1ec" },
-        { media: "(prefers-color-scheme: dark)", color: "#090b12" },
-    ],
+    themeColor: "#ffffff",
     width: "device-width",
     initialScale: 1,
 }
@@ -92,42 +75,33 @@ export default function RootLayout({
     children,
 }: Readonly<{ children: React.ReactNode }>) {
     return (
-        <html lang="en" suppressHydrationWarning>
+        <html lang="en" data-theme="apple" suppressHydrationWarning>
             <head>
-                {/* Applied before first paint, so a stored accent never flashes
-                    violet on the way in. */}
+                {/* Applied before first paint, so a stored look never flashes
+                    the other one on the way in. */}
                 <script
                     dangerouslySetInnerHTML={{
-                        __html: `try{var a=localStorage.getItem("accent-theme");if(a)document.documentElement.dataset.accent=a}catch(e){}`,
+                        __html: `try{if(localStorage.getItem("skin")==="bmw")document.documentElement.dataset.theme="bmw"}catch(e){}`,
                     }}
                 />
             </head>
             <body
-                className={`${sans.variable} ${display.variable} ${serif.variable} ${mono.variable} font-sans antialiased`}
+                className={`${display.variable} ${body.variable} ${ui.variable} font-sans antialiased`}
             >
-                <ThemeProvider
-                    attribute="class"
-                    defaultTheme="dark"
-                    enableSystem
-                    disableTransitionOnChange
+                <a
+                    href="#work"
+                    className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[300] focus:rounded-full focus:border focus:border-fg focus:bg-bg focus:px-5 focus:py-3 focus:font-mono focus:text-xs focus:uppercase focus:tracking-[0.2em] focus:text-fg"
                 >
-                    <a
-                        href="#work"
-                        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[300] focus:rounded-full focus:bg-fg focus:px-5 focus:py-3 focus:text-sm focus:text-bg"
-                    >
-                        Skip to content
-                    </a>
+                    Skip to content
+                </a>
 
-                    <MotionProvider>
-                        <Preloader />
-                        <SmoothScroll />
-                        <Galaxy />
-                        <Grain />
-                        <Cursor />
+                <MotionProvider>
+                    <Preloader />
+                    <SmoothScroll />
+                    <Hud />
 
-                        {children}
-                    </MotionProvider>
-                </ThemeProvider>
+                    {children}
+                </MotionProvider>
             </body>
         </html>
     )

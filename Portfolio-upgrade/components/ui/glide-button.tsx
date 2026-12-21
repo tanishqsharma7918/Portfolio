@@ -8,30 +8,25 @@ import { Magnetic } from "./magnetic"
 type Variant = "solid" | "outline" | "ghost"
 
 const base =
-    "group/btn relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-full " +
-    "px-7 py-3.5 text-sm font-medium tracking-tight transition-colors duration-500 ease-glide " +
+    "pill group/btn relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-full border " +
+    "px-8 py-3.5 font-mono text-[0.8125rem] uppercase tracking-[0.18em] transition-colors duration-700 ease-glide " +
     "disabled:pointer-events-none disabled:opacity-50"
 
+// One button: a transparent pill with a 1px white outline. The variants only
+// change how loud the outline is.
 const variants: Record<Variant, string> = {
-    solid: "bg-fg text-bg",
-    outline: "border border-fg/25 text-fg hover:border-fg/50",
-    ghost: "text-fg",
+    solid: "border-fg text-fg",
+    outline: "border-fg/40 text-fg hover:border-fg",
+    ghost: "border-transparent text-fg",
 }
 
-/**
- * The fill sweeps up from the bottom on hover and, critically, sweeps
- * *out through the top* on leave — so the motion never reverses, which is
- * what makes it read as expensive rather than as a hover state.
- */
-function Fill({ variant }: { variant: Variant }) {
+/** The ink floods up from the bottom on hover and leaves through the top, so
+ *  the motion never reverses. */
+function Fill() {
     return (
         <span
             aria-hidden="true"
-            className={cn(
-                "absolute inset-0 -z-0 translate-y-full rounded-full transition-transform duration-700 ease-glide",
-                "group-hover/btn:translate-y-0",
-                variant === "solid" ? "bg-accent" : "bg-fg"
-            )}
+            className="absolute inset-0 -z-0 translate-y-full bg-fg transition-transform duration-700 ease-glide group-hover/btn:translate-y-0"
         />
     )
 }
@@ -49,13 +44,11 @@ export const GlideButton = forwardRef<
 ) {
     const inner = (
         <button ref={ref} className={cn(base, variants[variant], className)} {...props}>
-            <Fill variant={variant} />
+            <Fill />
             <span
                 className={cn(
                     "relative z-10 flex items-center gap-2.5 transition-colors duration-500 ease-glide",
-                    variant === "solid"
-                        ? "group-hover/btn:text-white"
-                        : "group-hover/btn:text-bg"
+                    "group-hover/btn:text-bg"
                 )}
             >
                 {children}
@@ -89,13 +82,11 @@ export function GlideLink({
             {...(external ? { target: "_blank", rel: "noreferrer noopener" } : {})}
             className={cn(base, variants[variant], className)}
         >
-            <Fill variant={variant} />
+            <Fill />
             <span
                 className={cn(
                     "relative z-10 flex items-center gap-2.5 transition-colors duration-500 ease-glide",
-                    variant === "solid"
-                        ? "group-hover/btn:text-white"
-                        : "group-hover/btn:text-bg"
+                    "group-hover/btn:text-bg"
                 )}
             >
                 {children}
