@@ -387,189 +387,259 @@ html[data-theme="apple"] :focus-visible {
   z-index: 2;
 }
 
+
 /* ------------------------------------------------------------------ */
-/*  Default look — black and white chrome, pastel colour blocks.        */
-/*  Keyed off <html data-theme="figma">; shared pieces (preloader, HUD,  */
+/*  Default look — motorsport: true black, white capitals, flat         */
+/*  rectangles, one tricolour stripe. Headlines are Anton with a little  */
+/*  tracking; everything you read is Rajdhani.                           */
+/*  Keyed off <html data-theme="bmw">; shared pieces (preloader, HUD,    */
 /*  case-study sheet) pick it up from the tokens.                        */
 /* ------------------------------------------------------------------ */
-html[data-theme="figma"] {
-  --bg: 255 255 255;
-  --surface: 247 247 245;
-  --surface-soft: 247 247 245;
-  --fg: 0 0 0;
-  --body: 0 0 0;
-  --muted: 71 71 71;
-  --line: 0 0 0;
-  --line-alpha: 0.1;
-  --accent: 0 0 0;
-  color-scheme: light;
+html[data-theme="bmw"] {
+  --bg: 0 0 0;
+  --surface: 26 26 26;
+  --surface-soft: 13 13 13;
+  --fg: 255 255 255;
+  --body: 187 187 187;
+  --muted: 126 126 126;
+  --line: 255 255 255;
+  --line-alpha: 0.22;
+  --accent: 255 255 255;
+
+  --m-light: 0 102 177;
+  --m-dark: 28 105 212;
+  --m-red: 226 39 24;
+  color-scheme: dark;
 }
 
-html[data-theme="figma"] body {
-  font-family: var(--font-ui), "SF Pro Display", system-ui, Helvetica, sans-serif;
-  font-weight: 330;
-  font-size: 1.125rem;
-  line-height: 1.45;
-  letter-spacing: -0.012em;
-  font-feature-settings: "kern";
+html[data-theme="bmw"] body {
+  font-family: var(--font-body), -apple-system, "Segoe UI", sans-serif;
+  font-weight: 400;
+  font-size: 1.1875rem;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
 }
-html[data-theme="figma"] ::selection {
-  background: rgb(var(--lilac));
+html[data-theme="bmw"] ::selection {
+  background: #fff;
   color: #000;
 }
-html[data-theme="figma"] :focus-visible {
-  outline: 2px solid #000;
+html[data-theme="bmw"] :focus-visible {
+  outline: 2px solid #fff;
   outline-offset: 3px;
 }
+html[data-theme="bmw"] ::-webkit-scrollbar-track {
+  background: #000;
+}
 
-/* Shared headings (case-study sheet, preloader) take the same voice. */
-html[data-theme="figma"] .text-display,
-html[data-theme="figma"] .text-headline,
-html[data-theme="figma"] .text-title,
-html[data-theme="figma"] .font-display {
-  font-family: var(--font-ui), "SF Pro Display", system-ui, Helvetica, sans-serif;
-  text-transform: none;
-  font-weight: 340;
-  color: #000;
-}
-html[data-theme="figma"] .text-display,
-html[data-theme="figma"] .text-headline,
-html[data-theme="figma"] .text-title {
-  letter-spacing: -0.02em !important;
-  line-height: 1.06;
-}
-html[data-theme="figma"] .eyebrow,
-html[data-theme="figma"] .font-mono {
-  font-family: var(--font-mono), "SF Mono", Menlo, monospace;
-  font-size: 0.75rem;
-  letter-spacing: 0.05em;
-  color: #000;
-}
-html[data-theme="figma"] .uppercase {
+/* Shared headings take the stamped voice. */
+html[data-theme="bmw"] .text-display,
+html[data-theme="bmw"] .text-headline,
+html[data-theme="bmw"] .text-title,
+html[data-theme="bmw"] .font-display {
+  font-family: var(--font-display), Impact, sans-serif;
   text-transform: uppercase;
+  font-weight: 400;
+  color: #fff;
+}
+html[data-theme="bmw"] .text-display,
+html[data-theme="bmw"] .text-headline,
+html[data-theme="bmw"] .text-title {
+  letter-spacing: 2px !important;
+  line-height: 1.08;
+}
+html[data-theme="bmw"] .eyebrow,
+html[data-theme="bmw"] .font-mono {
+  font-family: var(--font-body), sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgb(var(--muted));
 }
 
-/* The one button: a black pill. */
-html[data-theme="figma"] .pill {
-  background: #000;
-  border-color: #000;
-  color: #fff;
-  font-family: var(--font-ui), system-ui, sans-serif;
-  font-weight: 480;
-  font-size: 1.125rem;
-  text-transform: none;
-  letter-spacing: -0.01em;
-  padding: 0.6rem 1.4rem;
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+/* Progress hairline wears the stripe. */
+html[data-theme="bmw"] .hud-bar {
+  background: linear-gradient(90deg, #0066b1 0 33.4%, #1c69d4 33.4% 66.7%, #e22718 66.7% 100%);
+  height: 3px;
 }
-html[data-theme="figma"] .pill *,
-html[data-theme="figma"] .pill:hover * {
-  color: #fff;
-}
-html[data-theme="figma"] .pill:hover {
-  background: #000;
-  color: #fff;
-  transform: scale(1.04);
-}
-html[data-theme="figma"] .pill > span[aria-hidden="true"] {
+
+/* The corner chapter label would sit on top of the card rail. */
+html[data-theme="bmw"] .hud-chapter {
   display: none;
 }
 
-/* ---- Figma building blocks (used only by components/figma/*) ---- */
-.f-display {
-  font-size: clamp(2.75rem, 6.4vw, 5.375rem);
-  font-weight: 340;
+/* Buttons in shared pieces: flat white-outlined rectangle. */
+html[data-theme="bmw"] .pill {
+  background: transparent;
+  border: 1px solid #fff;
+  border-radius: 0;
+  color: #fff;
+  font-family: var(--font-body), sans-serif;
+  font-weight: 700;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  padding: 0.9rem 1.75rem;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+html[data-theme="bmw"] .pill *,
+html[data-theme="bmw"] .pill:hover * {
+  color: inherit;
+}
+html[data-theme="bmw"] .pill:hover {
+  background: #fff;
+  color: #000;
+}
+html[data-theme="bmw"] .pill > span[aria-hidden="true"] {
+  display: none;
+}
+
+/* ---- building blocks used only by components/bmw/* ---- */
+.m-h1 {
+  font-family: var(--font-display), Impact, sans-serif;
+  font-size: clamp(3rem, 8.4vw, 7.25rem);
   line-height: 1;
-  letter-spacing: -0.022em;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #fff;
 }
-.f-h2 {
-  font-size: clamp(2.25rem, 4.4vw, 4rem);
-  font-weight: 340;
-  line-height: 1.08;
-  letter-spacing: -0.018em;
+.m-h2 {
+  font-family: var(--font-display), Impact, sans-serif;
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #fff;
 }
-.f-sub {
-  font-size: clamp(1.25rem, 2vw, 1.625rem);
-  font-weight: 340;
-  line-height: 1.35;
-  letter-spacing: -0.012em;
+.m-h3 {
+  font-family: var(--font-display), Impact, sans-serif;
+  font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+  line-height: 1.12;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #fff;
 }
-.f-lead {
-  font-size: 1.25rem;
-  font-weight: 330;
-  line-height: 1.4;
-  letter-spacing: -0.008em;
-}
-.f-title {
+.m-title {
+  font-family: var(--font-display), Impact, sans-serif;
   font-size: 1.5rem;
+  line-height: 1.25;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #fff;
+}
+.m-label {
+  font-family: var(--font-body), sans-serif;
+  font-size: 0.8125rem;
   font-weight: 700;
   line-height: 1.3;
-  letter-spacing: 0;
-}
-.f-eyebrow {
-  font-family: var(--font-mono), "SF Mono", Menlo, monospace;
-  font-size: 0.75rem;
-  font-weight: 400;
-  line-height: 1.2;
-  letter-spacing: 0.05em;
+  letter-spacing: 1.5px;
   text-transform: uppercase;
 }
-.f-btn,
-.f-btn-2 {
+.m-body {
+  font-size: 1.1875rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #bbb;
+}
+.m-lead {
+  font-size: clamp(1.25rem, 1.9vw, 1.5rem);
+  font-weight: 400;
+  line-height: 1.4;
+  color: #e6e6e6;
+}
+.m-stripe {
+  display: block;
+  height: 4px;
+  background: linear-gradient(90deg, #0066b1 0 33.34%, #1c69d4 33.34% 66.67%, #e22718 66.67% 100%);
+}
+.m-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  border-radius: 50px;
-  padding: 0.6rem 1.4rem;
-  font-size: 1.125rem;
-  font-weight: 480;
-  line-height: 1.4;
-  letter-spacing: -0.01em;
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  gap: 0.75rem;
+  height: 3rem;
+  padding: 0 2rem;
+  border: 1px solid #fff;
+  background: transparent;
+  color: #fff;
+  font-family: var(--font-body), sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
-.f-btn {
-  background: #000;
+.m-btn:hover {
+  background: #fff;
+  color: #000;
+}
+.m-btn-fill {
+  background: #fff;
+  color: #000;
+}
+.m-btn-fill:hover {
+  background: transparent;
   color: #fff;
 }
-.f-btn-2 {
+.m-circle {
+  display: inline-flex;
+  height: 3rem;
+  width: 3rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: #1a1a1a;
+  color: #fff;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.m-circle:hover {
   background: #fff;
   color: #000;
-  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.2);
 }
-.f-btn:hover,
-.f-btn-2:hover {
-  transform: scale(1.04);
-}
-.f-btn:active,
-.f-btn-2:active {
-  transform: scale(0.98);
-}
-.f-chip {
+.m-link {
   display: inline-flex;
   align-items: center;
-  border-radius: 50px;
-  background: rgb(255 255 255 / 0.75);
-  padding: 0.3rem 0.8rem;
+  gap: 0.5rem;
+  font-family: var(--font-body), sans-serif;
   font-size: 0.875rem;
-  font-weight: 400;
-  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #fff;
 }
-.f-input {
+.m-chip {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #3c3c3c;
+  padding: 0.2rem 0.65rem;
+  font-family: var(--font-body), sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #bbb;
+}
+.m-input {
   width: 100%;
-  border-radius: 8px;
-  background: #fff;
-  padding: 0.8rem 0.9rem;
-  font-size: 1.125rem;
-  font-weight: 330;
-  color: #000;
-  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.14);
-  transition: box-shadow 0.25s ease;
+  height: 3rem;
+  padding: 0 1rem;
+  background: #1a1a1a;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  color: #fff;
+  font-size: 1.1875rem;
+  transition: border-color 0.25s ease;
 }
-.f-input::placeholder {
-  color: rgb(0 0 0 / 0.45);
+textarea.m-input {
+  height: auto;
+  min-height: 9rem;
+  padding: 0.75rem 1rem;
 }
-.f-input:focus {
+.m-input::placeholder {
+  color: #7e7e7e;
+}
+.m-input:focus {
   outline: none;
-  box-shadow: inset 0 0 0 2px #000;
+  border-bottom-color: #fff;
 }

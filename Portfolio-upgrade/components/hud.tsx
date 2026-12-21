@@ -48,7 +48,7 @@ export function Hud() {
         <>
             <motion.div
                 aria-hidden="true"
-                className="fixed inset-x-0 top-0 z-[120] h-px origin-left bg-fg"
+                className="hud-bar fixed inset-x-0 top-0 z-[120] h-px origin-left bg-fg"
                 style={{ scaleX: p }}
             />
 
@@ -61,7 +61,7 @@ export function Hud() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0 }}
                         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                        className="eyebrow pointer-events-none fixed bottom-5 left-6 z-[60] hidden md:left-10 md:block"
+                        className="hud-chapter eyebrow pointer-events-none fixed bottom-5 left-6 z-[60] hidden md:left-10 md:block"
                     >
                         {String(active + 1).padStart(2, "0")} / {String(CHAPTERS.length).padStart(2, "0")}
                         <span className="mx-3 inline-block h-px w-6 bg-fg/30 align-middle" />

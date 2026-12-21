@@ -1,9 +1,8 @@
 "use client"
 
-import { AnimatePresence, motion } from "framer-motion"
+import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion"
 import Link from "next/link"
 import { useEffect, useState } from "react"
-import { useMotionValueEvent, useScroll } from "framer-motion"
 import { navLinks, profile } from "@/lib/content"
 import { lockScroll, unlockScroll } from "@/lib/scroll-lock"
 import { SkinToggle } from "@/components/skin-toggle"
@@ -11,11 +10,9 @@ import { SkinToggle } from "@/components/skin-toggle"
 const GLIDE = [0.16, 1, 0.3, 1] as const
 const links = navLinks.filter((l) => l.href !== "#home")
 const sectionIds = navLinks.map((l) => l.href.replace("#", ""))
-const DOTS = ["bg-lilac", "bg-lime", "bg-coral", "bg-mint"]
 
-/** White bar, name on the left, sections in the middle, one black pill on the
- *  right. Below the desktop breakpoint the middle collapses into a sheet. */
-export function FigmaNav() {
+/** A 64px black bar: name left, sections centre, the way out on the right. */
+export function BmwNav() {
     const [scrolled, setScrolled] = useState(false)
     const [open, setOpen] = useState(false)
     const [activeId, setActiveId] = useState("home")
@@ -56,55 +53,56 @@ export function FigmaNav() {
         <>
             <header
                 className={`fixed inset-x-0 top-0 z-[100] transition-colors duration-500 ${
-                    scrolled && !open ? "bg-white/85 backdrop-blur-md" : "bg-white"
+                    scrolled || open ? "bg-black" : "bg-gradient-to-b from-black/80 to-transparent"
                 }`}
             >
                 <nav
-                    className={`mx-auto flex h-16 max-w-[1280px] items-center justify-between px-4 md:px-8 ${
-                        scrolled && !open ? "shadow-[0_1px_0_rgba(0,0,0,0.08)]" : ""
+                    className={`mx-auto flex h-16 max-w-[1440px] items-center justify-between px-5 md:px-10 ${
+                        scrolled && !open ? "border-b border-[#3c3c3c]" : "border-b border-transparent"
                     }`}
                 >
                     <Link
                         href="#home"
                         onClick={() => setOpen(false)}
-                        className="flex items-center gap-3 whitespace-nowrap text-[1.0625rem] font-[540]"
                         aria-label="Back to top"
+                        className="whitespace-nowrap font-display text-xl uppercase tracking-[2px] text-white"
                     >
-                        <span className="grid grid-cols-2 gap-[3px]" aria-hidden="true">
-                            {DOTS.map((c) => (
-                                <i key={c} className={`h-2.5 w-2.5 rounded-full ${c}`} />
-                            ))}
-                        </span>
                         {profile.name}
                     </Link>
 
-                    <div className="hidden items-center gap-1 lg:flex">
+                    <div className="hidden items-center gap-9 lg:flex">
                         {links.map((link) => {
                             const id = link.href.replace("#", "")
+                            const active = activeId === id
                             return (
                                 <Link
                                     key={link.name}
                                     href={link.href}
-                                    className={`rounded-full px-4 py-2 text-base font-[430] transition-colors duration-300 hover:bg-[#f7f7f5] ${
-                                        activeId === id ? "bg-[#f7f7f5]" : ""
+                                    className={`relative py-5 text-[0.9375rem] font-[500] tracking-[0.5px] transition-colors duration-300 hover:text-white ${
+                                        active ? "text-white" : "text-[#bbb]"
                                     }`}
                                 >
                                     {link.name}
+                                    <span
+                                        className={`absolute inset-x-0 bottom-3 h-[2px] origin-left bg-white transition-transform duration-500 ease-glide ${
+                                            active ? "scale-x-100" : "scale-x-0"
+                                        }`}
+                                    />
                                 </Link>
                             )
                         })}
                     </div>
 
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-4">
                         <SkinToggle />
-                        <Link href="#contact" className="f-btn !py-2 max-sm:!hidden">
+                        <Link href="#contact" className="m-btn !h-10 !px-6 max-sm:hidden">
                             Contact
                         </Link>
                         <button
                             onClick={() => setOpen((v) => !v)}
                             aria-expanded={open}
                             aria-label={open ? "Close menu" : "Open menu"}
-                            className="f-btn-2 !py-2 lg:hidden"
+                            className="m-btn !h-10 !px-5 lg:hidden"
                         >
                             {open ? "Close" : "Menu"}
                         </button>
@@ -115,7 +113,7 @@ export function FigmaNav() {
             <AnimatePresence>
                 {open && (
                     <motion.div
-                        className="fixed inset-0 z-[95] flex flex-col justify-between bg-white px-5 pb-10 pt-24"
+                        className="fixed inset-0 z-[95] flex flex-col justify-between bg-black px-5 pb-10 pt-24"
                         initial={{ clipPath: "inset(0 0 100% 0)" }}
                         animate={{ clipPath: "inset(0 0 0% 0)" }}
                         exit={{ clipPath: "inset(0 0 100% 0)" }}
@@ -123,7 +121,7 @@ export function FigmaNav() {
                     >
                         <nav className="flex flex-col">
                             {navLinks.map((link, i) => (
-                                <div key={link.name} className="line-clip">
+                                <div key={link.name} className="line-clip border-b border-[#3c3c3c]">
                                     <motion.div
                                         initial={{ y: "110%" }}
                                         animate={{ y: "0%" }}
@@ -133,12 +131,11 @@ export function FigmaNav() {
                                         <Link
                                             href={link.href}
                                             onClick={() => setOpen(false)}
-                                            className="flex items-center gap-4 py-1.5 text-[clamp(2.5rem,11vw,4rem)] font-[340] leading-[1.05] tracking-[-0.02em]"
+                                            className="flex items-baseline gap-4 py-3 font-display text-[clamp(2.5rem,11vw,4rem)] uppercase leading-none tracking-[2px] text-white"
                                         >
-                                            <i
-                                                className={`h-4 w-4 rounded-full ${DOTS[i % DOTS.length]}`}
-                                                aria-hidden="true"
-                                            />
+                                            <span className="m-label w-7 text-[#7e7e7e]">
+                                                {String(i + 1).padStart(2, "0")}
+                                            </span>
                                             {link.name}
                                         </Link>
                                     </motion.div>
@@ -146,10 +143,11 @@ export function FigmaNav() {
                             ))}
                         </nav>
                         <div className="flex flex-col gap-3">
-                            <a href={`mailto:${profile.email}`} className="f-sub">
+                            <span className="m-stripe w-24" />
+                            <a href={`mailto:${profile.email}`} className="text-xl text-white">
                                 {profile.email}
                             </a>
-                            <p className="f-eyebrow">{profile.location}</p>
+                            <p className="m-label text-[#7e7e7e]">{profile.location}</p>
                         </div>
                     </motion.div>
                 )}

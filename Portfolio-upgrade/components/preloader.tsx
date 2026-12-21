@@ -4,18 +4,19 @@ import { AnimatePresence, motion } from "framer-motion"
 import { useEffect, useState } from "react"
 import { profile } from "@/lib/content"
 import { lockScroll, unlockScroll } from "@/lib/scroll-lock"
+import { useSkin } from "@/lib/skin"
 
 const GLIDE = [0.16, 1, 0.3, 1] as const
 const DURATION = 1900
-const COLORS = ["#c5b0f4", "#dceeb1", "#f3c9b6", "#c8e6cd", "#efd4d4"]
 
 /**
- * Runs once per session. Five pastel squares pop in one after another under
- * the name while a count runs to 100, then the sheet lifts away. The count is
+ * Runs once per session: the name in capitals, a count to 100, and a stripe
+ * that fills left to right underneath, then the sheet lifts away. The count is
  * wall-clock driven, so a throttled tab slows the frames but never stalls
  * the wait.
  */
 export function Preloader() {
+    const apple = useSkin() === "apple"
     const [done, setDone] = useState(true)
     const [count, setCount] = useState(0)
 
@@ -67,33 +68,54 @@ export function Preloader() {
         <AnimatePresence>
             {!done && (
                 <motion.div
-                    className="fixed inset-0 z-[200] flex flex-col items-center justify-center bg-white px-6"
+                    className={`fixed inset-0 z-[200] flex flex-col items-center justify-center px-6 ${
+                        apple ? "bg-white" : "bg-black"
+                    }`}
                     exit={{ y: "-100%" }}
                     transition={{ duration: 0.9, ease: GLIDE }}
                 >
-                    <div className="flex gap-3" aria-hidden="true">
-                        {COLORS.map((c, i) => (
-                            <motion.span
-                                key={c}
-                                className="h-9 w-9 rounded-[8px] md:h-12 md:w-12 md:rounded-[12px]"
-                                style={{ backgroundColor: c }}
-                                initial={{ scale: 0, rotate: -20 }}
-                                animate={{ scale: 1, rotate: 0 }}
-                                transition={{ duration: 0.7, delay: 0.1 + i * 0.16, ease: GLIDE }}
+                    {apple ? (
+                        <motion.p
+                            className="text-[clamp(2rem,6vw,4rem)] font-semibold leading-none text-[#1d1d1f]"
+                            style={{ letterSpacing: "-0.02em" }}
+                            initial={{ opacity: 0, y: 14 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 1, ease: GLIDE }}
+                        >
+                            {profile.name}
+                        </motion.p>
+                    ) : (
+                        <motion.p
+                            className="font-display text-[clamp(2rem,6vw,4.5rem)] uppercase leading-none tracking-[2px] text-white"
+                            initial={{ opacity: 0, y: 18, letterSpacing: "12px" }}
+                            animate={{ opacity: 1, y: 0, letterSpacing: "2px" }}
+                            transition={{ duration: 1.4, ease: GLIDE }}
+                        >
+                            {profile.name}
+                        </motion.p>
+                    )}
+
+                    {apple ? (
+                        <div className="mt-8 h-[3px] w-48 overflow-hidden rounded-full bg-[#e8e8ed] md:w-64">
+                            <div
+                                className="h-full origin-left rounded-full bg-[#0071e3]"
+                                style={{ width: "100%", transform: `scaleX(${count / 100})` }}
                             />
-                        ))}
-                    </div>
+                        </div>
+                    ) : (
+                        <div className="mt-8 h-1 w-48 overflow-hidden bg-[#262626] md:w-72">
+                            <div
+                                className="m-stripe h-full origin-left"
+                                style={{ width: "100%", transform: `scaleX(${count / 100})` }}
+                            />
+                        </div>
+                    )}
 
-                    <motion.p
-                        className="mt-10 text-[clamp(1.75rem,4vw,3rem)] font-[340] leading-none tracking-[-0.02em] text-black"
-                        initial={{ opacity: 0, y: 14 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.9, delay: 0.2, ease: GLIDE }}
+                    <p
+                        className={`mt-4 text-xs tabular-nums ${
+                            apple ? "text-[#6e6e73]" : "m-label text-[#7e7e7e]"
+                        }`}
                     >
-                        {profile.name}
-                    </motion.p>
-
-                    <p className="mt-4 font-mono text-xs tabular-nums tracking-[0.05em] text-black">
                         {String(count).padStart(3, "0")}
                     </p>
                 </motion.div>

@@ -38,3 +38,15 @@ still sits on top of that commit's base styles in `app/globals.css`.
 For the theme ring, restore `theme-provider.tsx`, `theme-switcher.tsx` and
 `lib/themes.ts`, wrap the app in `<ThemeProvider>`, and add the per-tone
 variable blocks back to `globals.css`.
+
+## Looks that were replaced
+
+| Look | Where it is saved |
+| --- | --- |
+| Figma (pastel colour blocks) | Local commit `cdc2871`; spec in `extras/design/FIGMA-DESIGN.md` |
+| Bugatti | Local commit `751e40a`; spec in `extras/design/BUGATTI-DESIGN.md` |
+| SpaceX | Branch `spacex-redesign`; spec in `extras/design/SPACEX-DESIGN.md` |
+
+The current default is the Apple look (spec in `DESIGN.md`), with the BMW M look
+(`components/bmw/*`, spec in `extras/design/BMW-DESIGN.md`) one tap away on the
+round button.

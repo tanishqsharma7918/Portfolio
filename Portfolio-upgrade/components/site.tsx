@@ -11,17 +11,17 @@ import { Skills } from "@/components/skills"
 import { Praise } from "@/components/praise"
 import { Contact } from "@/components/contact"
 import { Footer } from "@/components/footer"
-import { FigmaNav } from "@/components/figma/nav"
-import { FigmaHero } from "@/components/figma/hero"
-import { MarqueeStrip } from "@/components/figma/marquee-strip"
-import { FigmaStats } from "@/components/figma/stats"
-import { FigmaAbout } from "@/components/figma/about"
-import { FigmaProjects } from "@/components/figma/projects"
-import { FigmaExperience } from "@/components/figma/experience"
-import { FigmaSkills } from "@/components/figma/skills"
-import { FigmaPraise } from "@/components/figma/praise"
-import { FigmaContact } from "@/components/figma/contact"
-import { FigmaFooter } from "@/components/figma/footer"
+import { BmwNav } from "@/components/bmw/nav"
+import { BmwHero } from "@/components/bmw/hero"
+import { MarqueeStrip } from "@/components/bmw/marquee-strip"
+import { BmwStats } from "@/components/bmw/stats"
+import { BmwAbout } from "@/components/bmw/about"
+import { BmwProjects } from "@/components/bmw/projects"
+import { BmwExperience } from "@/components/bmw/experience"
+import { BmwSkills } from "@/components/bmw/skills"
+import { BmwPraise } from "@/components/bmw/praise"
+import { BmwContact } from "@/components/bmw/contact"
+import { BmwFooter } from "@/components/bmw/footer"
 
 /** The two looks share content and data, not markup: each is its own page. */
 export function Site() {
@@ -46,19 +46,19 @@ export function Site() {
 
     return (
         <>
-            <FigmaNav />
+            <BmwNav />
             <main className="relative">
-                <FigmaHero />
+                <BmwHero />
                 <MarqueeStrip />
-                <FigmaStats />
-                <FigmaAbout />
-                <FigmaProjects />
-                <FigmaExperience />
-                <FigmaSkills />
-                <FigmaPraise />
-                <FigmaContact />
+                <BmwStats />
+                <BmwAbout />
+                <BmwProjects />
+                <BmwExperience />
+                <BmwSkills />
+                <BmwPraise />
+                <BmwContact />
             </main>
-            <FigmaFooter />
+            <BmwFooter />
         </>
     )
 }

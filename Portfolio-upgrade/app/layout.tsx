@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next"
-import { Inter, JetBrains_Mono } from "next/font/google"
+import { Inter, Rajdhani } from "next/font/google"
+import localFont from "next/font/local"
 import "./globals.css"
 
 import { MotionProvider } from "@/components/motion-provider"
@@ -8,19 +9,25 @@ import { Preloader } from "@/components/preloader"
 import { Hud } from "@/components/hud"
 import { profile } from "@/lib/content"
 
-// One variable sans, used at unusually fine weights (320, 340, 480, 540...),
-// and one mono for the small uppercase labels. Open stand-ins for the
-// marque's own faces.
-const ui = Inter({
-    subsets: ["latin"],
-    variable: "--font-ui",
+// Fantomen for headlines (capitals only, so it is only ever used for the
+// stamped display voice), Rajdhani for everything you read, in the BMW look.
+// Inter backs the Apple look, which is the default.
+const display = localFont({
+    src: "./fonts/Fantomen.ttf",
+    variable: "--font-display",
     display: "swap",
 })
 
-const mono = JetBrains_Mono({
+const body = Rajdhani({
     subsets: ["latin"],
-    weight: ["400"],
-    variable: "--font-mono",
+    weight: ["300", "400", "500", "600", "700"],
+    variable: "--font-body",
+    display: "swap",
+})
+
+const ui = Inter({
+    subsets: ["latin"],
+    variable: "--font-ui",
     display: "swap",
 })
 
@@ -68,18 +75,18 @@ export default function RootLayout({
     children,
 }: Readonly<{ children: React.ReactNode }>) {
     return (
-        <html lang="en" data-theme="figma" suppressHydrationWarning>
+        <html lang="en" data-theme="apple" suppressHydrationWarning>
             <head>
                 {/* Applied before first paint, so a stored look never flashes
                     the other one on the way in. */}
                 <script
                     dangerouslySetInnerHTML={{
-                        __html: `try{if(localStorage.getItem("skin")==="apple")document.documentElement.dataset.theme="apple"}catch(e){}`,
+                        __html: `try{if(localStorage.getItem("skin")==="bmw")document.documentElement.dataset.theme="bmw"}catch(e){}`,
                     }}
                 />
             </head>
             <body
-                className={`${ui.variable} ${mono.variable} font-sans antialiased`}
+                className={`${display.variable} ${body.variable} ${ui.variable} font-sans antialiased`}
             >
                 <a
                     href="#work"

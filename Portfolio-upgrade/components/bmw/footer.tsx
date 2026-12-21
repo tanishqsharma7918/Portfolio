@@ -3,13 +3,14 @@
 import Link from "next/link"
 import { navLinks, profile, projects } from "@/lib/content"
 
-export function FigmaFooter() {
-    const head = "f-eyebrow mb-4 block"
-    const link = "block py-1 text-base font-[400] hover:underline underline-offset-4"
+export function BmwFooter() {
+    const head = "m-label mb-5 block text-white"
+    const link = "block py-1 text-base text-[#7e7e7e] transition-colors hover:text-white"
 
     return (
-        <footer className="mt-8 bg-black text-white">
-            <div className="mx-auto grid max-w-[1280px] gap-10 px-4 py-16 md:grid-cols-4 md:px-8 md:py-20">
+        <footer className="bg-black">
+            <span className="m-stripe" />
+            <div className="mx-auto grid max-w-[1440px] gap-10 px-5 py-16 md:grid-cols-4 md:px-10 md:py-20">
                 <div>
                     <span className={head}>Portfolio</span>
                     {navLinks.map((l) => (
@@ -40,18 +41,18 @@ export function FigmaFooter() {
                 </div>
                 <div>
                     <span className={head}>Base</span>
-                    <p className="text-base font-[400]">{profile.location}</p>
+                    <p className="text-base text-[#7e7e7e]">{profile.location}</p>
                     <Link href="#home" className={`${link} mt-4`}>
                         Back to top ↑
                     </Link>
                 </div>
             </div>
 
-            <div className="mx-auto flex max-w-[1280px] flex-col items-start justify-between gap-4 border-t border-white/15 px-4 py-8 md:flex-row md:items-center md:px-8">
-                <p className="text-[clamp(2rem,6vw,4.5rem)] font-[340] leading-none tracking-[-0.03em]">
+            <div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-4 border-t border-[#3c3c3c] px-5 py-8 md:flex-row md:items-end md:px-10">
+                <p className="font-display text-[clamp(2.25rem,7vw,5.5rem)] uppercase leading-none tracking-[2px] text-white/90">
                     {profile.name}
                 </p>
-                <p className="f-eyebrow !text-white/70">
+                <p className="m-label text-[#7e7e7e]">
                     © {new Date().getFullYear()} {profile.name}
                 </p>
             </div>

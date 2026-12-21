@@ -32,9 +32,9 @@ const config = {
                 magenta: "rgb(var(--magenta) / <alpha-value>)",
             },
             fontFamily: {
-                sans: ["var(--font-ui)", "SF Pro Display", "system-ui", "Helvetica", "sans-serif"],
-                display: ["var(--font-ui)", "SF Pro Display", "system-ui", "Helvetica", "sans-serif"],
-                mono: ["var(--font-mono)", "SF Mono", "Menlo", "monospace"],
+                sans: ["var(--font-body)", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
+                display: ["var(--font-display)", "Impact", "sans-serif"],
+                mono: ["ui-monospace", "SF Mono", "Menlo", "monospace"],
             },
             fontSize: {
                 display: ["clamp(2.5rem, 7.2vw, 6.5rem)", { lineHeight: "1.06", letterSpacing: "0.06em" }],

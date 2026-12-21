@@ -19,7 +19,7 @@ export function SkinToggle() {
     const ref = useRef<HTMLButtonElement | null>(null)
 
     function toggle() {
-        const next = skin === "apple" ? "figma" : "apple"
+        const next = skin === "apple" ? "bmw" : "apple"
         const swap = () => {
             flushSync(() => applySkin(next))
             window.scrollTo(0, 0)
@@ -64,7 +64,7 @@ export function SkinToggle() {
             <motion.svg
                 viewBox="0 0 20 20"
                 className="h-4 w-4"
-                animate={{ rotate: skin === "apple" ? 180 : 0 }}
+                animate={{ rotate: skin === "bmw" ? 180 : 0 }}
                 transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
                 aria-hidden="true"
             >
